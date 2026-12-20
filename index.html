@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>守護石の書｜無料パワーストーン診断・今日の石・お悩み別ストーン</title>
+<meta name="description" content="生年月日から一生変わらない守護石がわかる無料診断。今日の石、お悩み別のパワーストーン、浄化とお手入れまで。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Cormorant+Garamond:wght@500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a0b1f;--ink2:#12143a;--gold:#d8b46a;--gold2:#f2deaa;--white:#eeeaf6;--muted:#9d9cc0;--line:rgba(216,180,106,.28)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans JP",sans-serif;font-weight:300;color:var(--white);background:var(--ink);line-height:2;letter-spacing:.04em;overflow-x:hidden}
+.mincho{font-family:"Shippori Mincho",serif}
+.en{font-family:"Cormorant Garamond",serif;letter-spacing:.3em;text-transform:uppercase;font-size:.78rem;color:var(--gold)}
+/* 背景：星空と星雲 */
+.sky{position:fixed;inset:0;z-index:-2;background:
+ radial-gradient(ellipse 60% 50% at 80% 20%,rgba(120,70,200,.35),transparent 70%),
+ radial-gradient(ellipse 50% 40% at 10% 80%,rgba(60,50,170,.3),transparent 70%),
+ radial-gradient(ellipse 40% 30% at 60% 70%,rgba(170,80,170,.15),transparent 70%),
+ linear-gradient(180deg,#0b0c24,#0a0b1f 50%,#0d0b26)}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
+/* ヘッダー */
+header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:18px 5vw;background:linear-gradient(180deg,rgba(10,11,31,.85),rgba(10,11,31,0));backdrop-filter:blur(2px)}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Shippori Mincho",serif;font-size:1.15rem;color:var(--white);text-decoration:none;letter-spacing:.12em}
+.brand svg{width:30px;height:30px}
+nav a{color:var(--white);text-decoration:none;font-size:.85rem;margin-left:28px;opacity:.85}
+nav a:hover{color:var(--gold2)}
+@media(max-width:760px){nav{display:none}}
+/* ヒーロー */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px;padding:110px 7vw 60px}
+.hero .en{display:flex;align-items:center;gap:12px}
+.hero .en::before{content:"";width:40px;height:1px;background:var(--gold)}
+.hero h1{font-family:"Shippori Mincho",serif;font-weight:500;font-size:clamp(2rem,4.6vw,3.6rem);line-height:1.45;margin:28px 0;letter-spacing:.08em}
+.hero h1 span{display:block;white-space:nowrap;opacity:0;transform:translateY(20px);animation:up 1.2s forwards}
+.hero h1 span:nth-child(2){animation-delay:.5s}
+@keyframes up{to{opacity:1;transform:none}}
+.hero p.lead{color:#cfcbe6;font-size:.95rem}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:999px;font:inherit;font-weight:500;font-size:.92rem;cursor:pointer;text-decoration:none;transition:.3s}
+.btn-gold{background:linear-gradient(90deg,#c9a057,#f0d9a0);color:#1b1530;border:none;box-shadow:0 0 30px rgba(216,180,106,.3)}
+.btn-gold:hover{box-shadow:0 0 45px rgba(216,180,106,.55)}
+.btn-line{border:1px solid var(--line);color:var(--white);background:transparent}
+.btn-line:hover{border-color:var(--gold)}
+.hero-date{margin-top:50px;font-family:"Cormorant Garamond",serif;letter-spacing:.2em;color:var(--muted);font-size:.9rem}
+.orb{position:relative;width:min(44vw,520px);aspect-ratio:1;justify-self:center}
+.orb svg{position:absolute;inset:0;width:100%;height:100%}
+.r1{animation:spin 60s linear infinite}.r2{animation:spin 40s linear infinite reverse}.r3{animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.r1,.r2,.r3{transform-origin:50% 50%}
+.gem-core{position:absolute;inset:30%;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff 0%,#c9b6ff 12%,#7b57e0 38%,#2e1a7a 70%,#120a3a 100%);box-shadow:0 0 80px rgba(150,110,255,.6),inset -18px -22px 40px rgba(0,0,0,.45);animation:glow 5s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 120px rgba(170,130,255,.8),inset -18px -22px 40px rgba(0,0,0,.45)}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:left;padding-top:100px}.orb{width:80vw;order:-1;margin:0 auto}}
+/* セクション共通 */
+section{padding:110px 7vw;max-width:1100px;margin:0 auto}
+.head{text-align:center;margin-bottom:50px}
+.head h2{font-family:"Shippori Mincho",serif;font-weight:500;font-size:clamp(1.6rem,3.5vw,2.3rem);margin-top:10px;letter-spacing:.1em}
+.head p{color:var(--muted);margin-top:14px;font-size:.92rem}
+.deco{display:block;margin:18px auto 0;width:120px;height:12px}
+.panel{position:relative;border:1px solid var(--line);border-radius:4px;padding:48px 6%;background:linear-gradient(180deg,rgba(30,28,80,.45),rgba(14,14,44,.55));backdrop-filter:blur(4px)}
+.panel::before,.panel::after{content:"✦";position:absolute;color:var(--gold);font-size:.8rem}
+.panel::before{top:-9px;left:50%;transform:translateX(-50%);background:var(--ink);padding:0 10px}
+.panel::after{bottom:-9px;left:50%;transform:translateX(-50%);background:var(--ink);padding:0 10px}
+/* 今日の石 */
+.today{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:center}
+.today .date{font-family:"Cormorant Garamond",serif;letter-spacing:.2em;color:var(--muted)}
+.today h3{font-family:"Shippori Mincho",serif;font-size:1.7rem;color:var(--gold2);font-weight:500;margin:6px 0 12px}
+@media(max-width:760px){.today{grid-template-columns:1fr;text-align:center}}
+.stone-ball{width:150px;height:150px;margin:0 auto;border-radius:50%;position:relative;box-shadow:inset -16px -18px 30px rgba(0,0,0,.45),inset 12px 12px 22px rgba(255,255,255,.35),0 0 50px var(--glow,rgba(216,180,106,.3))}
+.stone-ball::after{content:"";position:absolute;inset:-14px;border:1px solid var(--line);border-radius:50%}
+/* 診断フォーム */
+.form{max-width:520px;margin:0 auto;text-align:center}
+.selects{display:flex;gap:10px;justify-content:center}
+.selects select{flex:1;font:inherit;font-size:1rem;padding:14px 10px;background:rgba(10,11,31,.7);color:var(--white);border:1px solid var(--line);border-radius:4px;appearance:none;text-align:center}
+.form label{display:block;color:var(--muted);font-size:.85rem;margin-bottom:12px}
+.form .btn{margin-top:30px}
+.result{display:none;margin-top:46px;padding-top:40px;border-top:1px solid var(--line);text-align:center}
+.result.show{display:block;animation:reveal 1.2s ease}
+@keyframes reveal{0%{opacity:0;filter:blur(8px);transform:scale(.96)}100%{opacity:1;filter:none;transform:none}}
+.result .num{font-family:"Cormorant Garamond",serif;font-size:1rem;letter-spacing:.2em;color:var(--muted)}
+.result .num b{font-size:2.6rem;color:var(--gold2);font-weight:500;display:block;line-height:1.3}
+.result .name{font-family:"Shippori Mincho",serif;font-size:2rem;color:var(--gold2);margin-top:22px;letter-spacing:.1em}
+.result .type{margin-top:6px;font-family:"Shippori Mincho",serif}
+.result .desc{color:#cfcbe6;max-width:520px;margin:18px auto 0;text-align:left;font-size:.93rem}
+.small{font-size:.78rem;color:var(--muted);margin-top:18px}
+/* お悩み */
+.tabs{display:flex;justify-content:center;gap:0;margin-bottom:34px;border-bottom:1px solid var(--line)}
+.tab{background:none;border:none;color:var(--muted);font:inherit;font-size:.92rem;padding:12px 22px;cursor:pointer;position:relative}
+.tab.on{color:var(--gold2)}
+.tab.on::after{content:"";position:absolute;left:20%;right:20%;bottom:-1px;height:1px;background:var(--gold2);box-shadow:0 0 8px var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.tab{padding:12px 10px;font-size:.82rem}}
+.item{border:1px solid var(--line);background:rgba(10,11,31,.5);color:var(--white);font:inherit;padding:22px 14px;cursor:pointer;text-align:center;transition:.3s;border-radius:4px}
+.item small{display:block;font-family:"Cormorant Garamond",serif;color:var(--gold);letter-spacing:.2em}
+.item:hover,.item.on{border-color:var(--gold);background:rgba(216,180,106,.08);box-shadow:0 0 24px rgba(216,180,106,.15)}
+.combo{margin:22px auto 0;max-width:520px;border:1px dashed var(--line);padding:14px 18px;font-size:.9rem;text-align:left}
+.combo b{color:var(--gold2);font-weight:500}
+/* メニューカード */
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:760px){.menu{grid-template-columns:1fr}}
+.card{border-top:1px solid var(--line);padding:24px 4px;text-decoration:none;color:var(--white);transition:.3s}
+.card:hover{border-color:var(--gold)}
+.card .n{font-family:"Cormorant Garamond",serif;font-size:2rem;color:var(--gold)}
+.card h3{font-family:"Shippori Mincho",serif;font-weight:500;font-size:1.2rem;margin:4px 0}
+.card p{color:var(--muted);font-size:.88rem}
+/* お手入れ */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.step{text-align:center;padding:10px}
+.step .n{font-family:"Cormorant Garamond",serif;color:var(--gold);letter-spacing:.3em;font-size:.8rem}
+.step h3{font-family:"Shippori Mincho",serif;font-weight:500;font-size:1.25rem;margin:8px 0 10px}
+.step p{color:var(--muted);font-size:.88rem;text-align:left}
+/* FAQ */
+details{border-bottom:1px solid var(--line);padding:20px 4px}
+summary{cursor:pointer;list-style:none;font-family:"Shippori Mincho",serif;font-size:1.02rem;display:flex;gap:14px}
+summary::before{content:"Q.";font-family:"Cormorant Garamond",serif;color:var(--gold);font-size:1.2rem;line-height:1.6}
+details p{color:var(--muted);font-size:.9rem;margin:12px 0 0 32px}
+footer{text-align:center;padding:60px 7vw 50px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+footer .brand{justify-content:center;margin-bottom:16px}
+.fade{opacity:0;transform:translateY(30px);transition:1s ease}
+.fade.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fade{opacity:1;transform:none}.hero h1 span{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<canvas id="stars"></canvas>
+
+<header>
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 40 40" fill="none" stroke="#d8b46a" stroke-width="1"><path d="M20 2 L26 14 L20 38 L14 14 Z"/><path d="M14 14 H26"/><path d="M20 2 L20 38" opacity=".5"/><circle cx="20" cy="20" r="17" opacity=".5"/></svg>
+    守護石の書
+  </a>
+  <nav>
+    <a href="#today">今日の石</a><a href="#shindan">守護石診断</a><a href="#nayami">お悩み別</a><a href="#care">お手入れ</a><a href="#faq">よくある質問</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div>
+      <p class="en">Guardian Stone Reading</p>
+      <h1><span>石は、</span><span>あなたを知っている。</span></h1>
+      <p class="lead">生まれた日に宿る数字が、一生寄り添う石を教えてくれる。<br>まだ出会っていない、あなたの守り石を探しに。</p>
+      <div class="btns">
+        <a class="btn btn-gold" href="#shindan">✦ 守護石を診断する →</a>
+        <a class="btn btn-line" href="#nayami">お悩みから探す ↓</a>
+      </div>
+      <p class="hero-date" id="heroDate"></p>
+    </div>
+    <div class="orb" aria-hidden="true">
+      <svg viewBox="0 0 400 400" fill="none">
+        <g class="r3" stroke="#d8b46a" stroke-opacity=".35">
+          <circle cx="200" cy="200" r="196"/>
+          <circle cx="200" cy="200" r="186" stroke-dasharray="1 6"/>
+          <g id="ticks"></g>
+        </g>
+        <g class="r1" stroke="#d8b46a" stroke-opacity=".7">
+          <ellipse cx="200" cy="200" rx="165" ry="60" transform="rotate(-25 200 200)"/>
+          <circle cx="349" cy="132" r="6" fill="#f2deaa" stroke="none"/>
+        </g>
+        <g class="r2" stroke="#d8b46a" stroke-opacity=".6">
+          <ellipse cx="200" cy="200" rx="150" ry="150" stroke-dasharray="2 10"/>
+          <ellipse cx="200" cy="200" rx="60" ry="170" transform="rotate(35 200 200)"/>
+          <circle cx="96" cy="58" r="9" fill="url(#mini)" stroke="none"/>
+        </g>
+        <defs><radialGradient id="mini" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#7fb8ff"/><stop offset="1" stop-color="#1a2a6a"/></radialGradient></defs>
+      </svg>
+      <div class="gem-core"></div>
+    </div>
+  </div>
+
+  <!-- 今日の石 -->
+  <section id="today" class="fade">
+    <div class="head"><p class="en">Today's Stone</p><h2>今日の石</h2></div>
+    <div class="panel today">
+      <div class="stone-ball" id="todayBall"></div>
+      <div>
+        <p class="date" id="todayDate"></p>
+        <h3 id="todayName"></h3>
+        <p id="todayMsg" style="color:#cfcbe6"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 守護石診断 -->
+  <section id="shindan" class="fade">
+    <div class="head"><p class="en">Guardian Stone</p><h2>守護石診断</h2><p>生年月日の数字をひとつずつ足して出す「軌道数」から、<br>一生変わらないあなたの守護石を導きます。</p></div>
+    <div class="panel">
+      <div class="form">
+        <label>生年月日を選んでください</label>
+        <div class="selects">
+          <select id="y" aria-label="年"></select>
+          <select id="m" aria-label="月"></select>
+          <select id="d" aria-label="日"></select>
+        </div>
+        <button class="btn btn-gold" onclick="shindan()">✦ 診断する</button>
+      </div>
+      <div class="result" id="res1"></div>
+    </div>
+  </section>
+
+  <!-- お悩み別 -->
+  <section id="nayami" class="fade">
+    <div class="head"><p class="en">Stones for Your Worries</p><h2>お悩みから石を探す</h2><p>いちばん気になっていることを、ひとつ選んでください。</p></div>
+    <div class="panel">
+      <div class="tabs">
+        <button class="tab on" data-g="ippan">一般の方</button>
+        <button class="tab" data-g="girl">夜のお仕事（女性）</button>
+        <button class="tab" data-g="host">夜のお仕事（男性）</button>
+      </div>
+      <div class="grid" id="items"></div>
+      <div class="result" id="res2"></div>
+    </div>
+  </section>
+
+  <!-- お手入れ -->
+  <section id="care" class="fade">
+    <div class="head"><p class="en">How to Care</p><h2>石と仲良くなる三つの儀式</h2></div>
+    <div class="steps">
+      <div class="step"><p class="n">STEP 01</p><h3>浄化する</h3><p>手に入れたら、まず水晶クラスターの上に置いたり、セージの煙やスプレーにくぐらせたりして浄化します。</p></div>
+      <div class="step"><p class="n">STEP 02</p><h3>願いを込める</h3><p>両手で包み、願いが叶った自分を思い浮かべます。願いはひとつにしぼって、声に出しましょう。</p></div>
+      <div class="step"><p class="n">STEP 03</p><h3>身につける</h3><p>最初の1〜2週間は、なるべく毎日身につけます。ブレスレットは利き手ではない方の手首がおすすめです。</p></div>
+    </div>
+    <p class="small" style="text-align:center">※水や塩が苦手な石もあります。浄化の方法は石ごとに確かめてください。</p>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="fade">
+    <div class="head"><p class="en">Guide</p><h2>よくある質問</h2></div>
+    <details><summary>利用に登録や料金は必要ですか？</summary><p>必要ありません。すべての診断を無料でお使いいただけます。</p></details>
+    <details><summary>入力した生年月日はどこかに保存されますか？</summary><p>生年月日はお使いのブラウザの中だけで計算に使い、どこにも送信・保存しません。</p></details>
+    <details><summary>守護石は変わることがありますか？</summary><p>守護石は生年月日から出すので、一生変わりません。今の願いに合わせた石は「お悩みから石を探す」で選び、守護石と一緒に身につけるのもおすすめです。</p></details>
+    <details><summary>今日の石は毎日変わりますか？</summary><p>お使いの端末の日付に合わせて、毎日切り替わります。</p></details>
+    <details><summary>石は何個まで一緒につけていいですか？</summary><p>ブレスレットなら3〜5本くらいが目安と言われています。相性がよくない組み合わせもあるので、迷ったら守護石を基本にしてください。</p></details>
+  </section>
+</main>
+
+<footer>
+  <a class="brand" href="#top">守護石の書</a>
+  <p>パワーストーンの力は言い伝えや考え方の一つで、効果を保証するものではありません。<br>体や心の不調は医療機関にご相談ください。</p>
+</footer>
+
+<script>
+/* 星空 */
+const cv=document.getElementById("stars"),cx=cv.getContext("2d");let ST=[];
+function initStars(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cv.style.width=innerWidth+"px";cv.style.height=innerHeight+"px";
+ ST=Array.from({length:Math.floor(innerWidth*innerHeight/5000)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.3*devicePixelRatio+.2,p:Math.random()*6.28,s:.5+Math.random()*1.5}))}
+function draw(t){cx.clearRect(0,0,cv.width,cv.height);for(const s of ST){cx.globalAlpha=.35+.65*Math.abs(Math.sin(s.p+t/1000*s.s*.5));cx.fillStyle="#fff";cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.28);cx.fill()}requestAnimationFrame(draw)}
+initStars();addEventListener("resize",initStars);requestAnimationFrame(draw);
+/* 天球の目盛り */
+(()=>{let g="";for(let i=0;i<72;i++){const a=i*5*Math.PI/180,r1=196,r2=i%6?190:182;g+=`<line x1="${200+r1*Math.cos(a)}" y1="${200+r1*Math.sin(a)}" x2="${200+r2*Math.cos(a)}" y2="${200+r2*Math.sin(a)}"/>`}document.getElementById("ticks").innerHTML=g})();
+/* 日付 */
+const now=new Date(),W=["SUN","MON","TUE","WED","THU","FRI","SAT"];
+const ds=`${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,"0")}.${String(now.getDate()).padStart(2,"0")}　${W[now.getDay()]}`;
+document.getElementById("heroDate").textContent=ds;document.getElementById("todayDate").textContent=ds;
+
+const ball=c=>{const[a,b]=c.split(",");return `radial-gradient(circle at 35% 30%,${a},${b})`};
+/* 今日の石 */
+const TODAY=[
+ ["水晶","#ffffff,#8f9bb8","頭の中を一度まっさらに。やることを3つだけ書き出すと、今日の道すじが見えてきそうです。"],
+ ["ローズクォーツ","#f8c9d6,#b5607a","自分にやさしくする日。いつもがんばっている自分に、小さなごほうびを。"],
+ ["シトリン","#ffe08a,#b8821e","明るい気持ちが流れを呼ぶ日。笑顔で交わしたひと言が、いい縁につながりそうです。"],
+ ["アメジスト","#c9a2f0,#4b2475","少し立ち止まって休む日。早めにお風呂に入って、ゆっくり眠りましょう。"],
+ ["タイガーアイ","#d9a441,#5a3a12","チャンスに気づける日。ピンときたことは、その場で動いてみて。"],
+ ["ラピスラズリ","#4f6fd8,#13235e","直感がさえる日。最初に浮かんだ答えを信じてみましょう。"],
+ ["アクアマリン","#bdeef4,#3f8fa8","言葉がやわらかく届く日。伝えそびれていたお礼を伝えてみて。"],
+ ["オニキス","#5a5a66,#0a0a10","境界線を大切にする日。気が乗らないお誘いは、やさしく断ってOKです。"],
+ ["カーネリアン","#ff9a52,#9a3510","行動力が高まる日。後回しにしていたことを、ひとつだけ片づけましょう。"],
+ ["ムーンストーン","#f3f0ff,#9aa2c8","心の声を聞く日。夜、今日うれしかったことをひとつ思い出してみて。"],
+ ["ガーネット","#c4304a,#4a0812","積み重ねが実を結ぶ日。続けてきたことを、もう一歩だけ進めましょう。"],
+ ["ブルーレースアゲート","#cfe3f5,#5f88b8","会話がはずむ日。久しぶりの人に連絡してみると、うれしい話が聞けそうです。"]
+];
+(()=>{const k=now.getFullYear()*372+now.getMonth()*31+now.getDate(),t=TODAY[(k*7)%TODAY.length];
+ document.getElementById("todayBall").style.background=ball(t[1]);document.getElementById("todayName").textContent=t[0];document.getElementById("todayMsg").textContent=t[2]})();
+
+/* 生年月日セレクト */
+const Y=document.getElementById("y"),M=document.getElementById("m"),D=document.getElementById("d");
+for(let y=now.getFullYear();y>=1930;y--)Y.add(new Option(y+"年",y));Y.value=1998;
+for(let m=1;m<=12;m++)M.add(new Option(m+"月",m));
+function fillD(){const last=new Date(+Y.value,+M.value,0).getDate(),cur=+D.value||1;D.innerHTML="";for(let d=1;d<=last;d++)D.add(new Option(d+"日",d));D.value=Math.min(cur,last)}
+Y.onchange=M.onchange=fillD;fillD();
+
+const SHUGO={
+ 1:{s:"タイガーアイ",c:"#d9a441,#5a3a12",t:"どんな状況でもエネルギーに満ちた情熱家",d:"仕事運や金運を高め、変化をいち早く察する洞察力と、チャンスをつかむ行動力をくれる石です。"},
+ 2:{s:"アメジスト",c:"#c9a2f0,#4b2475",t:"柔軟でやさしさあふれるサポーター",d:"心の平和を取り戻し、人間関係のトラブルや衝突をやわらげる潤滑油のような石です。"},
+ 3:{s:"カーネリアン",c:"#ff9a52,#9a3510",t:"無邪気で明るい、アイデアあふれる人気者",d:"見ているだけで楽しくなるオレンジ。元気な行動力と、前に進む原動力をくれる石です。"},
+ 4:{s:"スモーキークオーツ",c:"#b39d85,#3b2e24",t:"安定志向で、ちょっとがんこな職人気質",d:"心配性をやわらげ、今ある才能や力を100%発揮させてくれる石。技術系の仕事の人にも。"},
+ 5:{s:"ルチルクオーツ",c:"#f6e3a0,#9c7a2a",t:"好奇心旺盛で、自由な発想の人",d:"いつもチャンスを探し、楽しいことを引き寄せる活発なエネルギーの石です。"},
+ 6:{s:"ブルーレースアゲート",c:"#cfe3f5,#5f88b8",t:"話しやすく、いつも愛情あふれる人",d:"フレンドリーストーン。新しい出会いに恵まれ、いい関係を築けるよう対人運を高めます。"},
+ 7:{s:"オニキス",c:"#5a5a66,#0a0a10",t:"心の安定を大切にする研究家タイプ",d:"邪念を払い集中力を高め、危険から身を守ってくれるお守りの石です。"},
+ 8:{s:"ガーネット",c:"#c4304a,#4a0812",t:"競争と結果が大好きな、責任感の強い人",d:"エネルギーを活性化して勝負運を高め、努力を成功へ導く石です。"},
+ 9:{s:"アクアマリン",c:"#bdeef4,#3f8fa8",t:"圧倒的なやさしさと強さをあわせ持つ人",d:"思いやりに満ちた慈愛のエネルギー。安心感をくれて、物事をじっくり進めたいときにも。"},
+ 11:{s:"ラブラドライト",c:"#8fb0c8,#1f2f44",t:"マイペースなアーティストタイプ",d:"大地のスピリチュアルなエネルギーで、不思議な力を開花させ、物事の現実化を早める石です。"},
+ 22:{s:"ジェダイト",c:"#6fd39a,#1d6a45",t:"大きな力でみんなをまとめるリーダー",d:"繁栄と成功のお守り。精神的な成長をうながし、努力が実るビジネスのお守りです。"}
+};
+const sum=s=>String(s).split("").reduce((a,b)=>a+ +b,0);
+function shindan(){
+  let n=sum(`${Y.value}${M.value}${D.value}`);const steps=[n];
+  while(n>9&&n!==11&&n!==22){n=sum(n);steps.push(n)}
+  const r=SHUGO[n],el=document.getElementById("res1");
+  el.innerHTML=`<p class="num">YOUR NUMBER<b>${n}</b></p><p class="small" style="margin-top:0">${Y.value}年${M.value}月${D.value}日 → ${steps.join(" → ")}</p>
+  <div class="stone-ball" style="background:${ball(r.c)};margin-top:30px"></div>
+  <p class="name">${r.s}</p><p class="type">${r.t}</p><p class="desc">${r.d}</p>
+  <p class="small">守護石は生年月日から出すので一生変わりません。迷ったときの基本の一本に。</p>`;
+  el.classList.remove("show");void el.offsetWidth;el.classList.add("show");
+}
+
+const NAYAMI={
+ ippan:[
+  ["恋愛を叶えたい","ローズクォーツ","愛とやさしさの象徴。自分を大切にする気持ちを育て、愛を引き寄せると言われます。",["ローズクォーツ＋ピンクオパール","愛され力を高める"]],
+  ["金運を上げたい","シトリン＋ルチルクオーツ","金運のベストコンビと言われる組み合わせ。収入アップのお守りに。",["オニキス＋ルチルクオーツ","入ったお金を守る"]],
+  ["仕事で成功したい","タイガーアイ","チャンスをつかむ行動力と、先を見通す洞察力をくれる石。",["タイガーアイ＋シトリン","昇進・ボーナスのお守り"]],
+  ["人間関係を良くしたい","ブルーレースアゲート","フレンドリーストーン。話しやすい雰囲気をつくり、いい関係を築けるように。",["アメジスト","衝突をやわらげる潤滑油"]],
+  ["疲れを癒したい","アメジスト","心を落ち着かせる「夜のストーン」。眠る前のリラックスに。",["水晶＋アメジスト","ぐっすり眠りたいときに"]],
+  ["悪いものから守りたい","オニキス","古くから魔除けとされる黒の石。トラブルや悪意から身を守るお守り。",["天眼石＋スモーキークオーツ","ストレス撃退の名コンビ"]]
+ ],
+ girl:[
+  ["指名を増やしたい","アラゴナイト","人気運・集客の石。人を惹きつける存在感を高めると言われます。",["ブラックスピネル＋ガーネット","モテ運アップのベストコンビ"]],
+  ["売上を上げたい","シトリン＋ルチルクオーツ","収入アップの定番コンビ。チャンスを呼び込みます。",["タイガーアイ＋アラゴナイト","会話が大切な接客の営業力アップ"]],
+  ["稼いでも残らない","琥珀＋翡翠","貯蓄力を高める組み合わせ。お金が貯まる流れに。",["オニキス＋ルチルクオーツ","浪費を防ぎ財を守る"]],
+  ["嫉妬・人の念がつらい","天眼石＋スモーキークオーツ","強力な守護と癒し。日々のストレスから守ってくれる名コンビ。",["ハイパーシーン","嫉妬や悪意を浄化する"]],
+  ["断れない・押しに弱い","ガーネット","自分の気持ちに反することに「NO」と言える強さをくれる石。",["ガーネット＋スモーキークオーツ","逃げずにふんばる忍耐力"]],
+  ["寝不足・疲れが抜けない","ハウライト","安眠の石。枕の下に置くのもおすすめ。",["アラゴナイト＋サードオニキス","働きすぎを防ぐ"]]
+ ],
+ host:[
+  ["売上・出世したい","ハイパーシーン＋タイガーアイ","出世運アップの組み合わせ。結果を出したいときに。",["タイガーアイ＋シトリン","昇進・ボーナスのお守り"]],
+  ["カリスマ性がほしい","ブラックスピネル","芸能関係者にも人気。カリスマ性を高め、プレッシャーを喜びに変える石。",["サファイア＋ブラックスピネル","人気を集める"]],
+  ["お客様との縁を大切にしたい","ロードナイト＋ローズクォーツ","異性・同性を問わず愛され上手に。",["ブルーカルセドニー","縁を結ぶ"]],
+  ["幹部・代表を目指したい","サファイア＋ハイパーシーン","統率力を高める組み合わせ。チームを引っ張る力に。",["ブラックスピネル＋ルチルクオーツ","経営者の石"]],
+  ["仕事のストレスがきつい","ハイパーシーン＋スモーキークオーツ","仕事のストレスをやわらげる組み合わせ。",["アベンチュリン＋スモーキークオーツ","ストレスに負けない"]],
+  ["人間関係のトラブルを避けたい","オニキス","トラブルに巻き込まれないための日常のお守り。",["天眼石","強力な魔除け"]]
+ ]
+};
+let group="ippan";
+function drawItems(){
+  const box=document.getElementById("items"),res=document.getElementById("res2");
+  box.innerHTML=NAYAMI[group].map((x,i)=>`<button class="item" data-i="${i}"><small>${String(i+1).padStart(2,"0")}</small>${x[0]}</button>`).join("");
+  res.classList.remove("show");
+  box.querySelectorAll(".item").forEach(b=>b.onclick=()=>{
+    box.querySelectorAll(".item").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+    const x=NAYAMI[group][b.dataset.i];
+    res.innerHTML=`<p class="num">FOR YOU</p><p class="name" style="margin-top:6px">${x[1]}</p><p class="desc">${x[2]}</p><div class="combo">もうひとつの選択肢　<b>${x[3][0]}</b>　…${x[3][1]}</div>`;
+    res.classList.remove("show");void res.offsetWidth;res.classList.add("show");
+  });
+}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));t.classList.add("on");group=t.dataset.g;drawItems()});
+drawItems();
+
+/* スクロールでふわっと出す */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".fade").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
