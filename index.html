@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>守護石の書｜無料パワーストーン診断・今日の石・お悩み別ストーン</title>
-<meta name="description" content="生年月日から一生変わらない守護石がわかる無料診断。今日の石、お悩み別のパワーストーン、浄化とお手入れまで。">
+<title>守護石の書｜無料パワーストーン診断・お悩み別ストーン</title>
+<meta name="description" content="生年月日から一生変わらない守護石がわかる無料診断。お悩み別のパワーストーン、浄化とお手入れまで。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Cormorant+Garamond:wght@500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -62,11 +62,6 @@ section{padding:110px 7vw;max-width:1100px;margin:0 auto}
 .panel::before,.panel::after{content:"✦";position:absolute;color:var(--gold);font-size:.8rem}
 .panel::before{top:-9px;left:50%;transform:translateX(-50%);background:var(--ink);padding:0 10px}
 .panel::after{bottom:-9px;left:50%;transform:translateX(-50%);background:var(--ink);padding:0 10px}
-/* 今日の石 */
-.today{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:center}
-.today .date{font-family:"Cormorant Garamond",serif;letter-spacing:.2em;color:var(--muted)}
-.today h3{font-family:"Shippori Mincho",serif;font-size:1.7rem;color:var(--gold2);font-weight:500;margin:6px 0 12px}
-@media(max-width:760px){.today{grid-template-columns:1fr;text-align:center}}
 .stone-ball{width:150px;height:150px;margin:0 auto;border-radius:50%;position:relative;box-shadow:inset -16px -18px 30px rgba(0,0,0,.45),inset 12px 12px 22px rgba(255,255,255,.35),0 0 50px var(--glow,rgba(216,180,106,.3))}
 .stone-ball::after{content:"";position:absolute;inset:-14px;border:1px solid var(--line);border-radius:50%}
 /* 診断フォーム */
@@ -133,7 +128,7 @@ footer .brand{justify-content:center;margin-bottom:16px}
     守護石の書
   </a>
   <nav>
-    <a href="#today">今日の石</a><a href="#shindan">守護石診断</a><a href="#nayami">お悩み別</a><a href="#care">お手入れ</a><a href="#faq">よくある質問</a>
+    <a href="#shindan">守護石診断</a><a href="#nayami">お悩み別</a><a href="#care">お手入れ</a><a href="#faq">よくある質問</a>
   </nav>
 </header>
 
@@ -170,19 +165,6 @@ footer .brand{justify-content:center;margin-bottom:16px}
       <div class="gem-core"></div>
     </div>
   </div>
-
-  <!-- 今日の石 -->
-  <section id="today" class="fade">
-    <div class="head"><p class="en">Today's Stone</p><h2>今日の石</h2></div>
-    <div class="panel today">
-      <div class="stone-ball" id="todayBall"></div>
-      <div>
-        <p class="date" id="todayDate"></p>
-        <h3 id="todayName"></h3>
-        <p id="todayMsg" style="color:#cfcbe6"></p>
-      </div>
-    </div>
-  </section>
 
   <!-- 守護石診断 -->
   <section id="shindan" class="fade">
@@ -232,7 +214,6 @@ footer .brand{justify-content:center;margin-bottom:16px}
     <details><summary>利用に登録や料金は必要ですか？</summary><p>必要ありません。すべての診断を無料でお使いいただけます。</p></details>
     <details><summary>入力した生年月日はどこかに保存されますか？</summary><p>生年月日はお使いのブラウザの中だけで計算に使い、どこにも送信・保存しません。</p></details>
     <details><summary>守護石は変わることがありますか？</summary><p>守護石は生年月日から出すので、一生変わりません。今の願いに合わせた石は「お悩みから石を探す」で選び、守護石と一緒に身につけるのもおすすめです。</p></details>
-    <details><summary>今日の石は毎日変わりますか？</summary><p>お使いの端末の日付に合わせて、毎日切り替わります。</p></details>
     <details><summary>石は何個まで一緒につけていいですか？</summary><p>ブレスレットなら3〜5本くらいが目安と言われています。相性がよくない組み合わせもあるので、迷ったら守護石を基本にしてください。</p></details>
   </section>
 </main>
@@ -254,26 +235,9 @@ initStars();addEventListener("resize",initStars);requestAnimationFrame(draw);
 /* 日付 */
 const now=new Date(),W=["SUN","MON","TUE","WED","THU","FRI","SAT"];
 const ds=`${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,"0")}.${String(now.getDate()).padStart(2,"0")}　${W[now.getDay()]}`;
-document.getElementById("heroDate").textContent=ds;document.getElementById("todayDate").textContent=ds;
+document.getElementById("heroDate").textContent=ds;
 
 const ball=c=>{const[a,b]=c.split(",");return `radial-gradient(circle at 35% 30%,${a},${b})`};
-/* 今日の石 */
-const TODAY=[
- ["水晶","#ffffff,#8f9bb8","頭の中を一度まっさらに。やることを3つだけ書き出すと、今日の道すじが見えてきそうです。"],
- ["ローズクォーツ","#f8c9d6,#b5607a","自分にやさしくする日。いつもがんばっている自分に、小さなごほうびを。"],
- ["シトリン","#ffe08a,#b8821e","明るい気持ちが流れを呼ぶ日。笑顔で交わしたひと言が、いい縁につながりそうです。"],
- ["アメジスト","#c9a2f0,#4b2475","少し立ち止まって休む日。早めにお風呂に入って、ゆっくり眠りましょう。"],
- ["タイガーアイ","#d9a441,#5a3a12","チャンスに気づける日。ピンときたことは、その場で動いてみて。"],
- ["ラピスラズリ","#4f6fd8,#13235e","直感がさえる日。最初に浮かんだ答えを信じてみましょう。"],
- ["アクアマリン","#bdeef4,#3f8fa8","言葉がやわらかく届く日。伝えそびれていたお礼を伝えてみて。"],
- ["オニキス","#5a5a66,#0a0a10","境界線を大切にする日。気が乗らないお誘いは、やさしく断ってOKです。"],
- ["カーネリアン","#ff9a52,#9a3510","行動力が高まる日。後回しにしていたことを、ひとつだけ片づけましょう。"],
- ["ムーンストーン","#f3f0ff,#9aa2c8","心の声を聞く日。夜、今日うれしかったことをひとつ思い出してみて。"],
- ["ガーネット","#c4304a,#4a0812","積み重ねが実を結ぶ日。続けてきたことを、もう一歩だけ進めましょう。"],
- ["ブルーレースアゲート","#cfe3f5,#5f88b8","会話がはずむ日。久しぶりの人に連絡してみると、うれしい話が聞けそうです。"]
-];
-(()=>{const k=now.getFullYear()*372+now.getMonth()*31+now.getDate(),t=TODAY[(k*7)%TODAY.length];
- document.getElementById("todayBall").style.background=ball(t[1]);document.getElementById("todayName").textContent=t[0];document.getElementById("todayMsg").textContent=t[2]})();
 
 /* 生年月日セレクト */
 const Y=document.getElementById("y"),M=document.getElementById("m"),D=document.getElementById("d");
