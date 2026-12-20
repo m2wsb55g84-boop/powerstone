@@ -83,8 +83,6 @@ section{padding:110px 7vw;max-width:1100px;margin:0 auto}
 .result .name{font-family:"Shippori Mincho",serif;font-size:2rem;color:var(--gold2);margin-top:22px;letter-spacing:.1em}
 .result .type{margin-top:6px;font-family:"Shippori Mincho",serif}
 .result .desc{color:#cfcbe6;max-width:520px;margin:18px auto 0;text-align:left;font-size:.93rem}
-.todo{max-width:520px;margin:22px auto 0;padding:16px 20px;border-left:2px solid var(--gold);background:rgba(216,180,106,.07);text-align:left;font-size:.92rem}
-.todo span{display:block;color:var(--gold2);font-family:"Shippori Mincho",serif;margin-bottom:4px}
 .small{font-size:.78rem;color:var(--muted);margin-top:18px}
 /* お悩み */
 .tabs{display:flex;justify-content:center;gap:0;margin-bottom:34px;border-bottom:1px solid var(--line)}
@@ -297,12 +295,6 @@ const SHUGO={
  11:{s:"ラブラドライト",c:"#8fb0c8,#1f2f44",t:"マイペースなアーティストタイプ",d:"大地のスピリチュアルなエネルギーで、不思議な力を開花させ、物事の現実化を早める石です。"},
  22:{s:"ジェダイト",c:"#6fd39a,#1d6a45",t:"大きな力でみんなをまとめるリーダー",d:"繁栄と成功のお守り。精神的な成長をうながし、努力が実るビジネスのお守りです。"}
 };
-const SHUGO_ACT={1:"財布やカバンのそばに置いて、朝いちばんに手に取ってみて。",2:"寝る前の5分、石を手に深呼吸してから眠りましょう。",3:"石を見ながら、今日やりたいことを1つ声に出してみて。",4:"不安なことを紙に1つ書き、その上に石を置いてひと晩休ませて。",5:"気になっていたお店や場所に、今週1つだけ行ってみて。",6:"久しぶりの人に、ひと言メッセージを送ってみて。",7:"スマホを置いて10分、石を持って静かに過ごしてみて。",8:"今月の目標を1つ決めて、石と一緒に見える場所に置いて。",9:"いつもがんばっている自分に、温かい飲み物を1杯ごちそうして。",11:"ふと浮かんだアイデアを、忘れないうちにメモに残して。",22:"1年後のなりたい姿を1行書いて、石のそばに置いて。"};
-const NAYAMI_ACT={
- ippan:["鏡の前で、自分にひと言「おつかれさま」と言ってみて。","財布の中のレシートを今日ぜんぶ出して、すっきりさせて。","明日いちばん大事な仕事を、寝る前に1つだけ決めておいて。","今日会う人に、自分から先に「ありがとう」を伝えて。","今夜はスマホを置いて、いつもより30分早く布団へ。","帰ったらまず玄関をさっと掃いて、外の空気をリセット。"],
- girl:["今日のお客さまの好きなものを、1つメモに残して。","出勤前に、今日の目標を1つだけ決めて。","今月使ったお金を、ざっくり3つに分けて書き出して。","帰ったらまずシャワーで、今日の気持ちを流してから休んで。","次に断りたいことの言い方を、1つだけ先に決めておいて。","帰宅後はスマホを置いて、白湯を1杯飲んでから眠って。"],
- host:["今日の目標を、出勤前に1つ声に出して。","鏡の前で姿勢を整えて、いちばんいい笑顔を確認してから出勤。","最近来てくれたお客さまに、ひと言お礼のメッセージを。","尊敬する先輩のいいところを、今日1つメモして。","帰ったらスマホを置いて、5分だけ深呼吸の時間を。","今日あったモヤモヤは、紙に書いて捨ててから寝て。"]};
-const todo=t=>`<div class="todo"><span>▶ 今日やること</span>${t}</div>`;
 const sum=s=>String(s).split("").reduce((a,b)=>a+ +b,0);
 function shindan(){
   let n=sum(`${Y.value}${M.value}${D.value}`);const steps=[n];
@@ -310,7 +302,7 @@ function shindan(){
   const r=SHUGO[n],el=document.getElementById("res1");
   el.innerHTML=`<p class="num">YOUR NUMBER<b>${n}</b></p><p class="small" style="margin-top:0">${Y.value}年${M.value}月${D.value}日 → ${steps.join(" → ")}</p>
   <div class="stone-ball" style="background:${ball(r.c)};margin-top:30px"></div>
-  <p class="name">${r.s}</p><p class="type">${r.t}</p><p class="desc">${r.d}</p>${todo(SHUGO_ACT[n])}
+  <p class="name">${r.s}</p><p class="type">${r.t}</p><p class="desc">${r.d}</p>
   <p class="small">守護石は生年月日から出すので一生変わりません。迷ったときの基本の一本に。</p>`;
   el.classList.remove("show");void el.offsetWidth;el.classList.add("show");
 }
@@ -349,7 +341,7 @@ function drawItems(){
   box.querySelectorAll(".item").forEach(b=>b.onclick=()=>{
     box.querySelectorAll(".item").forEach(x=>x.classList.remove("on"));b.classList.add("on");
     const x=NAYAMI[group][b.dataset.i];
-    res.innerHTML=`<p class="num">FOR YOU</p><p class="name" style="margin-top:6px">${x[1]}</p><p class="desc">${x[2]}</p><div class="combo">もうひとつの選択肢　<b>${x[3][0]}</b>　…${x[3][1]}</div>${todo(NAYAMI_ACT[group][b.dataset.i])}`;
+    res.innerHTML=`<p class="num">FOR YOU</p><p class="name" style="margin-top:6px">${x[1]}</p><p class="desc">${x[2]}</p><div class="combo">もうひとつの選択肢　<b>${x[3][0]}</b>　…${x[3][1]}</div>`;
     res.classList.remove("show");void res.offsetWidth;res.classList.add("show");
   });
 }
