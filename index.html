@@ -365,10 +365,28 @@ footer{position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 
  .fv-copy{text-align:center;align-items:center;padding:18px 22px 90px}
  .fv .eyebrow{justify-content:center}
 }
+
+/* ロゴ：玉璧と兆（卜のひび） */
+.logo .mk{position:relative;flex:none;width:34px;height:34px;background:url(assets/img/keicho-mark.svg) center/contain no-repeat;display:grid;place-items:center}
+.logo .mk i{width:7px;height:7px}
+.logo .wm{display:flex;flex-direction:column;line-height:1.15}
+.logo .wm b{font-weight:500;font-size:1.12rem;letter-spacing:.34em;color:#f3efe6}
+.logo .wm small{font-family:var(--lat);font-size:.6rem;letter-spacing:.42em;color:var(--edge);margin-top:3px}
+footer .logo .mk{width:44px;height:44px}footer .logo{gap:14px}
+/* 名の由来 */
+.yurai{max-width:640px;margin:110px auto 0;padding-top:70px;border-top:1px solid rgba(220,227,230,.12);text-align:center}
+.yurai .seal{width:86px;height:86px;margin:0 auto 26px;background:url(assets/img/keicho-mark.svg) center/contain no-repeat;filter:drop-shadow(0 0 18px rgba(233,207,143,.35))}
+.yurai h3{font-family:var(--min);font-weight:400;font-size:clamp(1.5rem,3vw,2rem);letter-spacing:.4em;margin:0 0 6px;color:#f3efe6}
+.yurai .rd{font-family:var(--lat);font-style:italic;color:var(--edge);letter-spacing:.3em;font-size:.9rem;margin:0 0 40px}
+.yurai dl{display:grid;grid-template-columns:auto 1fr;gap:22px 26px;text-align:left;margin:0 0 36px}
+.yurai dt{font-family:var(--min);font-size:2.2rem;line-height:1;color:#e9cf8f}
+.yurai dt small{display:block;font-size:.7rem;letter-spacing:.3em;color:var(--mute-d);margin-top:8px;text-align:center}
+.yurai dd{margin:0;font-size:.9rem;line-height:2.1;color:#cfd3da}
+.yurai .sum{font-family:var(--min);font-size:1.05rem;line-height:2.2;letter-spacing:.14em;color:#f3efe6}
 </style>
 </head>
 <body>
-<header id="hd"><a class="logo" href="#top"><i></i>瓊兆</a>
+<header id="hd"><a class="logo" href="#top"><span class="mk"><i></i></span><span class="wm"><b>瓊兆</b><small>KEICHO</small></span></a>
 <nav aria-label="目次"><a href="#omoi-msg">想い</a><a href="#eichi">東洋の叡智</a><a href="#yomu">自分を読む</a><a href="#ishi">石との出会い</a><a href="#techo">石の手帖</a><a href="#mukaeru">迎える</a></nav></header>
 
 <main id="top">
@@ -576,6 +594,17 @@ footer{position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 
   <h2 class="h" style="margin-bottom:60px">石に人生を委ねるのではなく、<br>石とともに、自分の足で。</h2>
   <p class="tate"><span>自分を知る。</span><span>自分を受け入れる。</span><span>自分の可能性を信じる。</span></p>
   <p class="omoi-end">命を知ることから、未来を、自分で選びはじめる。<br>東洋の叡智と石の守りを、あなたらしい人生の歩みに。</p>
+  <div class="yurai">
+   <div class="seal" aria-hidden="true"></div>
+   <p class="eyebrow" style="justify-content:center">Origin of the Name</p>
+   <h3>瓊兆</h3>
+   <p class="rd">KEICHO</p>
+   <dl>
+    <dt>瓊<small>けい</small></dt><dd>美しい玉のこと。三種の神器のひとつ「八尺瓊勾玉（やさかにのまがたま）」の「瓊」です。玉造りの神・玉祖命（たまのおやのみこと）がつくったと伝えられています。</dd>
+    <dt>兆<small>ちょう</small></dt><dd>きざしのこと。古くは鹿の骨や亀の甲を焼き、そこに走るひびを読んで占いました（太占・亀卜）。そのひびに現れるのが「兆」です。</dd>
+   </dl>
+   <p class="sum">美しい石と、あなたの兆し。<br>生まれた日に刻まれた兆しを読み、寄り添う一粒を結ぶ。<br>その願いをこめて「瓊兆」と名づけました。</p>
+  </div>
  </div>
 </section>
 
@@ -584,7 +613,7 @@ footer{position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 
 </main>
 
 <footer>
- <a class="logo" href="#top"><i></i>瓊兆</a>
+ <a class="logo" href="#top"><span class="mk"><i></i></span><span class="wm"><b>瓊兆</b><small>KEICHO</small></span></a>
  <p>石の意味は言い伝えや考え方のひとつで、効果を保証するものではありません。<br>体や心の不調は、医療機関にご相談ください。</p>
  <p class="fl"><a href="/articles/">石の手帖</a><a href="/articles/powerstone-meaning-list">パワーストーンの意味一覧</a><a href="/articles/shichusuimei-stones">四柱推命と守護石</a></p>
  <p style="margin-top:18px;font-size:.68rem;opacity:.7">写真：メトロポリタン美術館 Open Access（CC0）</p>
