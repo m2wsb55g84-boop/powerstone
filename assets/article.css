@@ -1,11 +1,11 @@
-:root{--ink:#12161F;--ink2:#1A1F2B;--gold:#B89B64;--gold2:#d9c79e;--white:#F2EEE6;--muted:#9AA1AC;--line:rgba(220,227,230,.14);--text:#c9ced6;--mincho:"Shippori Mincho B1","Shippori Mincho",serif;--en:"Cormorant Garamond",serif}
+:root{--ink:#131A33;--ink2:#1B2445;--gold:#B89B64;--gold2:#d9c79e;--white:#F2EEE6;--muted:#9AA1AC;--line:rgba(220,227,230,.14);--text:#c9ced6;--mincho:"Shippori Mincho B1","Shippori Mincho",serif;--en:"Cormorant Garamond",serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:#12161F;color:var(--text);font-family:"Noto Sans JP",sans-serif;font-weight:300;font-size:16px;line-height:2.05;letter-spacing:.04em;background-image:radial-gradient(ellipse 70% 40% at 80% 0,rgba(220,227,230,.05),transparent 70%);background-attachment:fixed}
+body{background:#131A33;color:var(--text);font-family:"Noto Sans JP",sans-serif;font-weight:300;font-size:16px;line-height:2.05;letter-spacing:.04em;background-image:radial-gradient(ellipse 70% 40% at 80% 0,rgba(220,227,230,.05),transparent 70%);background-attachment:fixed}
 a{color:var(--gold2)}
 h1,h2,h3{font-family:var(--mincho);font-weight:500;color:var(--white);word-break:auto-phrase;text-wrap:balance}
 p,li,td{word-break:auto-phrase;text-wrap:pretty}
-.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,48px);background:rgba(18,22,31,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,48px);background:rgba(19,26,51,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;color:var(--white);text-decoration:none;font-family:var(--mincho);letter-spacing:.2em}
 .logo{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0 3%,#e6d3a6 14%,#c2a36b 45%,#5a4420)}
 .top nav{display:flex;gap:clamp(10px,2.4vw,26px)}
@@ -96,11 +96,11 @@ footer a{color:var(--gold2);margin:0 6px}
 
 /* ===== v12：トップページと同じ夜の世界観 ===== */
 :root{--gold:#B89B64;--gold2:#e9dcc0;--white:#efe9dc;--muted:#9AA1AC;--text:#c9ced6;--line:rgba(220,227,230,.12);--mincho:"Shippori Mincho B1",serif;--en:"Cormorant Garamond",serif}
-body{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:300;letter-spacing:.06em;line-height:2.15;background:#12161F radial-gradient(ellipse 80% 50% at 50% 0,rgba(60,72,110,.22),transparent 70%) fixed}
+body{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:300;letter-spacing:.06em;line-height:2.15;background:#131A33 radial-gradient(ellipse 80% 50% at 50% 0,rgba(60,72,110,.22),transparent 70%) fixed}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 a{color:var(--white)}
 h1,h2,h3{font-weight:400!important}
-.top{background:rgba(18,22,31,.82);border-bottom:1px solid rgba(220,227,230,.08);padding:18px clamp(16px,4vw,48px)}
+.top{background:rgba(19,26,51,.82);border-bottom:1px solid rgba(220,227,230,.08);padding:18px clamp(16px,4vw,48px)}
 .brand{letter-spacing:.3em;font-weight:400}
 .logo{width:9px;height:9px;background:radial-gradient(circle at 35% 30%,#fff,#e9dcc0 60%,#8a7448);box-shadow:0 0 12px #e9dcc0}
 .top nav a{font-size:.78rem;letter-spacing:.22em;color:rgba(220,227,230,.75)}
