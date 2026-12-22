@@ -129,3 +129,5 @@ h1,h2,h3{font-weight:400!important}
 .btn{border-radius:0!important;border:1px solid rgba(239,233,220,.8)!important;background:none!important;color:#efe9dc!important;font-family:var(--mincho)!important;font-weight:400!important;letter-spacing:.3em!important;box-shadow:none!important;padding:17px 40px!important;transition:background .6s,color .6s}
 .btn:hover{background:#efe9dc!important;color:#12161F!important}
 footer{background:transparent!important;border-top:1px solid var(--line)}
+.brand .logo{width:30px;height:30px;border-radius:0;background:url(/assets/img/keicho-mark.svg) center/contain no-repeat!important;box-shadow:none!important}
+.brand{letter-spacing:.34em}
