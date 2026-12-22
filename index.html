@@ -347,6 +347,23 @@ header.solid{background:rgba(19,26,51,.88)!important;color:#efe9dc!important;box
  .wrap{padding:0 24px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fv h1 span,.fv .sub,.fv .cta,.fv-tate{opacity:1;transform:none}.fade{opacity:1;transform:none}}
+
+/* FV：天球儀型の配置（PC＝右に大きく、スマホ＝上の真ん中） */
+.fv>.sky{z-index:0}
+.fv-photo,.fv-photo::before,.fv-photo::after{background:none!important}
+.fv-photo{z-index:1;overflow:visible}
+@media (min-width:861px){
+ .fv-photo .dial{left:47%;width:min(86%,76vh,660px)}
+ .fv-tate{right:2.5%}
+}
+@media (max-width:860px){
+ .fv{grid-template-rows:auto auto}
+ .fv-photo{height:min(96vw,56svh);margin-top:70px}
+ .fv-photo .dial{left:50%;top:50%;width:min(92vw,54svh)}
+ .fv-tate{display:none}
+ .fv-copy{text-align:center;align-items:center;padding:18px 22px 90px}
+ .fv .eyebrow{justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -619,7 +636,7 @@ const MEZASU=[
 
 /* 星空（陰の章） */
 const RMq=matchMedia("(prefers-reduced-motion:reduce)").matches;
-document.querySelectorAll(".yin,.yang,.omoi,.fv .fv-copy").forEach(sec=>{const c=document.createElement("canvas");c.className="sky";c.setAttribute("aria-hidden","true");sec.prepend(c);const x=c.getContext("2d");let S=[],d=1,vis=false;
+document.querySelectorAll(".yin,.yang,.omoi,.fv").forEach(sec=>{const c=document.createElement("canvas");c.className="sky";c.setAttribute("aria-hidden","true");sec.prepend(c);const x=c.getContext("2d");let S=[],d=1,vis=false;
  const init=()=>{d=Math.min(devicePixelRatio||1,2);c.width=sec.offsetWidth*d;c.height=sec.offsetHeight*d;S=Array.from({length:Math.floor(sec.offsetWidth*sec.offsetHeight/6500)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:(Math.random()*1.1+.2)*d,p:Math.random()*6.28,s:.3+Math.random()*1.2,g:Math.random()<.1}))};
  const draw=t=>{x.clearRect(0,0,c.width,c.height);for(const s of S){x.globalAlpha=.2+.6*Math.abs(Math.sin(s.p+t/1000*s.s*.5));x.fillStyle=s.g?"#e9d9b0":"#fff";x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fill()}if(vis&&!RMq)requestAnimationFrame(draw)};
  init();addEventListener("resize",init);new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!vis){vis=true;requestAnimationFrame(draw)}vis=v}).observe(sec);draw(0)});
