@@ -260,7 +260,8 @@ footer .fl a{text-decoration:none;border-bottom:1px solid rgba(154,161,172,.4)}
 .r-big .k{color:var(--el)!important}.r-3 dt{color:var(--el)!important}
 header.solid{background:rgba(19,26,51,.88)!important;color:#efe9dc!important;box-shadow:0 1px 0 rgba(220,227,230,.08)!important}
 .omoi{background:#131A33!important;color:#efe9dc;--ink:#efe9dc;--ink2:#cfc8b8}
-.omoi::before{background:radial-gradient(ellipse 70% 55% at 50% 95%,rgba(255,210,140,.28),transparent 70%)!important}
+.omoi::before{display:none!important}
+footer{position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 120% at 50% 100%,rgba(255,210,140,.26),transparent 70%),#131A33!important}
 .wash{background:radial-gradient(ellipse 60% 50% at 80% 20%,color-mix(in srgb,var(--el) 22%,transparent),transparent 70%)}
 .yang>.wrap,.omoi>.wrap{position:relative;z-index:1}
 
@@ -359,8 +360,8 @@ header.solid{background:rgba(19,26,51,.88)!important;color:#efe9dc!important;box
 @media (max-width:860px){
  .fv{grid-template-rows:auto auto}
  .fv-photo{height:min(96vw,56svh);margin-top:70px}
- .fv-photo .dial{left:50%;top:50%;width:min(92vw,54svh)}
- .fv-tate{display:none}
+ .fv-photo .dial{left:48%;top:50%;width:min(80vw,52svh)}
+ .fv-tate{right:3%;font-size:.95rem!important;letter-spacing:.4em}
  .fv-copy{text-align:center;align-items:center;padding:18px 22px 90px}
  .fv .eyebrow{justify-content:center}
 }
