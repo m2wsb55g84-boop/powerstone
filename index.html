@@ -383,11 +383,31 @@ footer .logo .mk{width:44px;height:44px}footer .logo{gap:14px}
 .yurai dt small{display:block;font-size:.7rem;letter-spacing:.3em;color:var(--mute-d);margin-top:8px;text-align:center}
 .yurai dd{margin:0;font-size:.9rem;line-height:2.1;color:#cfd3da}
 .yurai .sum{font-family:var(--min);font-size:1.05rem;line-height:2.2;letter-spacing:.14em;color:#f3efe6}
+
+/* 写真なし */
+.legacy{grid-template-columns:1fr!important;max-width:640px;margin-left:auto;margin-right:auto;text-align:center}
+.legacy .eyebrow{justify-content:center}
+.sp-rest{font-size:1.15rem;line-height:2.2;margin-top:0}
+/* メニューボタン */
+.menuBtn{display:none;position:relative;z-index:60;width:44px;height:44px;margin-right:-10px;background:none;border:0;cursor:pointer;color:inherit}
+.menuBtn span{position:absolute;left:11px;right:11px;height:1px;background:currentColor;transition:transform .4s,top .4s}
+.menuBtn span:nth-child(1){top:18px}.menuBtn span:nth-child(2){top:26px}
+header.open .menuBtn span:nth-child(1){top:22px;transform:rotate(30deg)}
+header.open .menuBtn span:nth-child(2){top:22px;transform:rotate(-30deg)}
+@media (max-width:860px){
+ .menuBtn{display:block}
+ header nav#gnav{display:flex;position:fixed;inset:0;z-index:55;flex-direction:column;justify-content:center;align-items:center;gap:30px;font-family:var(--min);font-size:1.1rem;letter-spacing:.4em;background:rgba(19,26,51,.97);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+ header nav#gnav a{opacity:.9;color:#efe9dc}
+ header.open nav#gnav{opacity:1;visibility:visible}
+ header.open{background:transparent!important;box-shadow:none!important}
+ header .logo{position:relative;z-index:60}
+}
 </style>
 </head>
 <body>
 <header id="hd"><a class="logo" href="#top"><span class="mk"><i></i></span><span class="wm"><b>瓊兆</b><small>KEICHO</small></span></a>
-<nav aria-label="目次"><a href="#omoi-msg">想い</a><a href="#eichi">東洋の叡智</a><a href="#yomu">自分を読む</a><a href="#ishi">石との出会い</a><a href="#techo">石の手帖</a><a href="#mukaeru">迎える</a></nav></header>
+<button class="menuBtn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="gnav"><span></span><span></span></button>
+<nav id="gnav" aria-label="目次"><a href="#omoi-msg">想い</a><a href="#eichi">東洋の知恵</a><a href="#yomu">自分を読む</a><a href="#ishi">石との出会い</a><a href="#techo">石の手帖</a><a href="#mukaeru">石を迎える</a><a href="#mondo">問いと答え</a></nav></header>
 
 <main id="top">
 <!-- 0 掌 -->
@@ -395,7 +415,7 @@ footer .logo .mk{width:44px;height:44px}footer .logo{gap:14px}
  <div class="fv-copy">
   <p class="eyebrow" style="opacity:0;animation:rise 1.6s .2s forwards">KEICHO — the sign within the stone</p>
   <h1 style="margin-top:30px"><span>自分を知ることは、</span><span>自分の可能性を知ること。</span></h1>
-  <p class="sub">命を知り、運を活かす。<br>東洋の叡智と石の守りを、あなたらしい人生の歩みに。</p>
+  <p class="sub">生まれ持ったものを知り、めぐる時を味方に。<br>東洋に伝わる知恵と石のお守りを、あなたらしい毎日に。</p>
   <p class="cta"><a class="btn" href="#yomu">生まれた日から、自分を読む</a></p>
  </div>
  <div class="fv-photo"><div class="dial" aria-hidden="true"><svg viewBox="0 0 400 400"><defs><radialGradient id="tjGlow"><stop offset=".6" stop-color="#fff6e0" stop-opacity=".0"/><stop offset=".72" stop-color="#fff6e0" stop-opacity=".18"/><stop offset="1" stop-color="#fff6e0" stop-opacity="0"/></radialGradient></defs>
@@ -419,12 +439,12 @@ footer .logo .mk{width:44px;height:44px}footer .logo{gap:14px}
   <p class="tate fade"><span>自分を知る。</span><span>自分を受け入れる。</span><span>自分の可能性を信じる。</span></p>
   <div class="fade">
    <p class="eyebrow">Message</p>
-   <h2 class="h">生まれた日に、<br>あなただけの性質が<br>刻まれている。</h2>
-   <p class="lead">人はそれぞれ、生まれ持った性質と才能、そして人生のめぐりを持っています。それは未来を縛るものではなく、あなたを活かすための地図です。<br>自分を知ることは、未来を諦めることではありません。強みも弱さも受け入れて、自分らしい道を選ぶための、出発点です。</p>
+   <h2 class="h">生まれた日に、<br>あなただけの持ち味が<br>刻まれている。</h2>
+   <p class="lead">人はだれでも、生まれ持った性格と得意なこと、そして人生の流れを持っています。それは未来をしばるものではなく、あなたを活かすための地図です。<br>自分を知るのは、あきらめるためではありません。得意なことも苦手なことも受けとめて、自分らしい道を選ぶための、はじまりです。</p>
    <div class="vals">
-    <div><p class="lat">First</p><h3>命を知る</h3><p>四柱推命を中心とした東洋の占術で、生まれ持った性質・才能・めぐりを知る。</p></div>
-    <div><p class="lat">Second</p><h3>本来の自分を理解する</h3><p>人と比べるのではなく、強みも弱さも受け入れて、自分の特性を活かす道を見つける。</p></div>
-    <div><p class="lat">Third</p><h3>可能性を解き放つ</h3><p>知ったうえで、未来を自分で選ぶ。石をお守りに、前を向いて歩いていく。</p></div>
+    <div><p class="lat">First</p><h3>命を知る</h3><p>四柱推命を中心とした東洋の占いで、生まれ持った性格・得意なこと・人生の流れを知る。</p></div>
+    <div><p class="lat">Second</p><h3>本当の自分をわかる</h3><p>人とくらべず、得意も苦手も受けとめて、自分の持ち味を活かす道を見つける。</p></div>
+    <div><p class="lat">Third</p><h3>可能性をひらく</h3><p>知ったうえで、未来を自分で選ぶ。石をお守りに、前を向いて歩いていく。</p></div>
    </div>
    <p class="choose">未来を、自分で選びはじめる。</p>
   </div>
@@ -437,40 +457,38 @@ footer .logo .mk{width:44px;height:44px}footer .logo{gap:14px}
   <div class="eichi-head fade">
    <p class="eyebrow">Eastern Wisdom</p>
    <h2 class="h">命は静、運は動。</h2>
-   <p class="lead">生まれ持った形が「命」、めぐりゆく時が「運」。<br>東洋の占術は、人を裁くためのものではなく、<br>過不足を知り、整えるための知恵として読み継がれてきました。</p>
+   <p class="lead">生まれ持った形を「命」、時とともにめぐる流れを「運」といいます。<br>東洋の占いは、人を決めつけるためのものではなく、<br>多すぎるもの・足りないものを知り、ととのえるための知恵として受けつがれてきました。</p>
   </div>
   <div class="trio fade">
-   <div><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#DCE3E6" stroke-width=".8"/><path d="M32 2A30 30 0 0 1 32 62A15 15 0 0 1 32 32A15 15 0 0 0 32 2Z" fill="#DCE3E6" opacity=".85"/><circle cx="32" cy="17" r="3" fill="#12161F"/><circle cx="32" cy="47" r="3" fill="#DCE3E6" opacity=".85"/></svg><h3>陰陽</h3><p>光と影は、対立ではなく巡り。夜は朝を生み、静けさは動きを生む。弱さに見えるものも、あなたという全体の、大切な半分です。</p></div>
-   <div><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="none" stroke="#DCE3E6" stroke-width=".6" stroke-dasharray="2 3"/><g fill="none" stroke="#DCE3E6" stroke-width=".8"><circle cx="32" cy="10" r="6"/><circle cx="52.9" cy="25.2" r="6"/><circle cx="44.9" cy="49.8" r="6"/><circle cx="19.1" cy="49.8" r="6"/><circle cx="11.1" cy="25.2" r="6"/></g></svg><h3>五行</h3><p>木・火・土・金・水。万物はこの五つの気の働きで生まれ、移り変わる。十の干も、色も、季節も、すべて五行に属します。</p></div>
-   <div><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="18" fill="none" stroke="#DCE3E6" stroke-width=".8"/><rect x="16" y="34" width="32" height="26" fill="none" stroke="#DCE3E6" stroke-width=".8"/><circle cx="32" cy="38" r="2.4" fill="#DCE3E6"/></svg><h3>天・地・人</h3><p>命式は、天（十干）・地（十二支）・人（支に蔵される干）の三つから成ります。天と地のあいだに、あなたという人が立っています。</p></div>
+   <div><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#DCE3E6" stroke-width=".8"/><path d="M32 2A30 30 0 0 1 32 62A15 15 0 0 1 32 32A15 15 0 0 0 32 2Z" fill="#DCE3E6" opacity=".85"/><circle cx="32" cy="17" r="3" fill="#12161F"/><circle cx="32" cy="47" r="3" fill="#DCE3E6" opacity=".85"/></svg><h3>陰陽</h3><p>光と影は、敵どうしではなく、めぐりあうもの。夜は朝を生み、静けさは動きを生む。弱く見えるところも、あなたの大切な半分です。</p></div>
+   <div><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="none" stroke="#DCE3E6" stroke-width=".6" stroke-dasharray="2 3"/><g fill="none" stroke="#DCE3E6" stroke-width=".8"><circle cx="32" cy="10" r="6"/><circle cx="52.9" cy="25.2" r="6"/><circle cx="44.9" cy="49.8" r="6"/><circle cx="19.1" cy="49.8" r="6"/><circle cx="11.1" cy="25.2" r="6"/></g></svg><h3>五行</h3><p>木・火・土・金・水。世界のすべては、この五つの力から生まれ、移り変わると考えられてきました。十の干も、色も、季節も、みな五行のどれかに入ります。</p></div>
+   <div><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="18" fill="none" stroke="#DCE3E6" stroke-width=".8"/><rect x="16" y="34" width="32" height="26" fill="none" stroke="#DCE3E6" stroke-width=".8"/><circle cx="32" cy="38" r="2.4" fill="#DCE3E6"/></svg><h3>天・地・人</h3><p>命式（生まれた日時から出す、あなたの設計図）は、天・地・人の三つでできています。天は十干、地は十二支、人は十二支の中にかくれた干。天と地のあいだに、あなたが立っています。</p></div>
   </div>
 
   <div class="gogyo-row">
    <div class="fade">
     <svg class="gogyo2" id="gogyo2" viewBox="0 0 600 600" aria-label="陰陽五行の相生と相剋の図"></svg>
-    <div class="legend"><p><svg viewBox="0 0 40 10" aria-hidden="true"><defs><linearGradient id="lgS" gradientUnits="userSpaceOnUse" x1="2" y1="0" x2="38" y2="0"><stop offset="0" stop-color="#6fb08f"/><stop offset="1" stop-color="#d0603e"/></linearGradient></defs><line x1="2" y1="5" x2="38" y2="5" stroke="url(#lgS)" stroke-width="2.2" style="filter:drop-shadow(0 0 3px rgba(255,236,190,.6))"/><circle cx="26" cy="5" r="2" fill="#fff8e8"/></svg><b>相生</b>外まわりの光る線<span>木→火→土→金→水→木と、次を生み出す</span></p><p><svg viewBox="0 0 40 10" aria-hidden="true"><line x1="2" y1="5" x2="38" y2="5" stroke="rgba(224,120,96,.9)" stroke-width="1.4" stroke-dasharray="3 5"/></svg><b>相剋</b>内側の赤い点線（星形）<span>木→土→水→火→金→木と、ひとつ飛ばしで抑える</span></p></div>
+    <div class="legend"><p><svg viewBox="0 0 40 10" aria-hidden="true"><defs><linearGradient id="lgS" gradientUnits="userSpaceOnUse" x1="2" y1="0" x2="38" y2="0"><stop offset="0" stop-color="#6fb08f"/><stop offset="1" stop-color="#d0603e"/></linearGradient></defs><line x1="2" y1="5" x2="38" y2="5" stroke="url(#lgS)" stroke-width="2.2" style="filter:drop-shadow(0 0 3px rgba(255,236,190,.6))"/><circle cx="26" cy="5" r="2" fill="#fff8e8"/></svg><b>相生</b>そうじょう・外まわりの光る線<span>木→火→土→金→水→木と、次を生み、育てる</span></p><p><svg viewBox="0 0 40 10" aria-hidden="true"><line x1="2" y1="5" x2="38" y2="5" stroke="rgba(224,120,96,.9)" stroke-width="1.4" stroke-dasharray="3 5"/></svg><b>相剋</b>そうこく・内側の赤い点線（星の形）<span>木→土→水→火→金→木と、ひとつとばしでおさえる</span></p></div>
    </div>
    <div class="fade">
     <p class="eyebrow">Five Phases</p>
-    <h2 class="h" style="font-size:clamp(1.4rem,2.6vw,1.9rem)">あなたの中にも、<br>五つの気がめぐる。</h2>
-    <p class="lead" style="margin-bottom:34px">図の五行に触れると、その気の色・方角・季節と、属する十干、守護石があらわれます。</p>
+    <h2 class="h" style="font-size:clamp(1.4rem,2.6vw,1.9rem)">あなたの中にも、<br>五つの力がめぐる。</h2>
+    <p class="lead" style="margin-bottom:34px">図の五つの玉にふれると、その色・方角・季節と、仲間の十干、守護石があらわれます。</p>
     <div class="g-info" id="gInfo" aria-live="polite"></div>
    </div>
   </div>
 
   <div class="legacy fade">
-   <figure><img src="assets/img/gyokuheki.jpg" alt="白玉の玉璧（前漢）" loading="lazy" width="1000" height="1000"><figcaption><b>玉璧</b>前漢　軟玉　メトロポリタン美術館蔵</figcaption></figure>
-   <figure><img src="assets/img/magatama.jpg" alt="勾玉の首飾り（古墳時代）" loading="lazy" width="1000" height="1000"><figcaption><b>勾玉の首飾り</b>古墳時代　玉髄・碧玉　メトロポリタン美術館蔵</figcaption></figure>
-   <div class="txt"><p class="eyebrow">Stone &amp; Virtue</p><h3 style="margin-top:18px">人は、石に<br>ありたい姿を重ねてきた。</h3><p>後漢の字書『説文解字』は、玉を「石の美しきもの」とし、仁・義・智・勇・絜の徳を重ねました。日本でも勾玉は三種の神器のひとつとされ、玉造りの神・玉祖命が祀られています。<br>石を持つことは、自分の願いと、ありたい姿を大切にすることでもあるのです。</p></div>
+         <div class="txt"><p class="eyebrow">Stone &amp; Virtue</p><h3 style="margin-top:18px">人は、石に<br>なりたい自分を重ねてきた。</h3><p>むかしの中国の字書『説文解字』は、玉を「石の中で美しいもの」とよび、思いやり・正しさ・知恵・勇気・清らかさの五つの徳を重ねました。日本でも勾玉は三種の神器のひとつとされ、玉づくりの神・玉祖命がまつられています。<br>石を持つことは、自分の願いと、なりたい姿を大切にすることでもあるのです。</p></div>
   </div>
 
   <div class="kazu fade">
-   <div><svg class="lsho" viewBox="0 0 320 320" aria-label="洛書の図"><g id="lsGrid"></g><g id="lsDots"></g></svg><p class="cap">白は陽の奇数、黒は陰の偶数　縦・横・斜め、いずれも十五</p></div>
-   <div><p class="eyebrow">Luoshu</p><h3>亀の背に、九つの数。</h3><p>伝説では、禹の時代に洛水から現れた神亀の甲羅に、一から九の数が記されていたといいます。どの列を足しても十五になるこの「洛書」は、九星や風水の方位の土台となりました。黄河の竜馬が背負った「河図」とともに、八卦の源と伝えられます。<br>天地の秩序は、数のかたちで、人に示されてきたのです。</p></div>
+   <div><svg class="lsho" viewBox="0 0 320 320" aria-label="洛書の図"><g id="lsGrid"></g><g id="lsDots"></g></svg><p class="cap">白は陽の奇数、黒は陰の偶数。たて・よこ・ななめ、どれを足しても十五</p></div>
+   <div><p class="eyebrow">Luoshu</p><h3>亀の背に、九つの数。</h3><p>むかし、禹という王の時代に、洛水という川から現れた神さまの亀の背中に、一から九の数がならんでいたと伝えられます。どの列を足しても十五になるこの「洛書」は、九星や風水で方角を読むもとになりました。黄河の竜馬が背負っていた「河図」とともに、八卦のはじまりとも伝えられます。<br>天と地のきまりは、数のかたちで人に示されてきたのです。</p></div>
   </div>
   <div class="shippo fade">
-   <div><p class="eyebrow">Seven Treasures</p><h3>極楽は、七つの宝で飾られる。</h3><p class="t">『阿弥陀経』は、極楽の池の階段が金・銀・瑠璃・玻璃で造られ、楼閣は七つの宝で飾られていると説きます。目に見えない尊い世界をあらわすとき、人は石の輝きを借りました。</p><p class="note" style="margin-top:14px">七宝の顔ぶれは、経典によって少しずつ異なります。</p></div>
-   <div><div class="sp3"><figure><img src="assets/img/ruri.jpg" alt="ラピスラズリの小瓶（清）" loading="lazy" width="675" height="900"><figcaption>瑠璃<small>ラピスラズリ</small></figcaption></figure><figure><img src="assets/img/hari.jpg" alt="水晶の小瓶（清）" loading="lazy" width="675" height="900"><figcaption>玻璃<small>水晶</small></figcaption></figure><figure><img src="assets/img/meno.jpg" alt="瑪瑙の小瓶（清）" loading="lazy" width="675" height="900"><figcaption>瑪瑙<small>アゲート</small></figcaption></figure></div><p class="sp-rest">金・銀・硨磲<small>（シャコ貝）</small>・赤珠</p><p class="cap" style="text-align:center;font-size:.7rem;color:var(--mute-d);margin-top:8px">清朝の石の小瓶　メトロポリタン美術館蔵</p></div>
+   <div><p class="eyebrow">Seven Treasures</p><h3>極楽は、七つの宝でかざられる。</h3><p class="t">お経『阿弥陀経』には、極楽の池の階段は金・銀・瑠璃・玻璃でできていて、建物は七つの宝でかざられている、と書かれています。目に見えない尊い世界をあらわすとき、人は石のかがやきを借りました。</p><p class="note" style="margin-top:14px">七つの宝の顔ぶれは、お経によって少しずつちがいます。</p></div>
+   <div><p class="sp-rest">金・銀・瑠璃<small>（ラピスラズリ）</small>・玻璃<small>（水晶）</small><br>硨磲<small>（シャコ貝）</small>・赤珠・瑪瑙<small>（アゲート）</small></p></div>
   </div>
  </div>
 </section>
@@ -481,7 +499,7 @@ footer .logo .mk{width:44px;height:44px}footer .logo{gap:14px}
   <div class="fade">
    <p class="eyebrow">Read Yourself</p>
    <h2 class="h">生まれた日から、<br>自分を読む。</h2>
-   <p class="lead">四柱推命では、生まれた日の干支の上の字「日干」が、あなた自身をあらわします。甲から癸まで、十の干。そこに、生まれ持った性質と強みが映ります。</p>
+   <p class="lead">四柱推命では、生まれた日の干支の上の字を「日干（にっかん）」とよび、これがあなた自身をあらわします。甲から癸まで、全部で十。そこに、生まれ持った性格と得意なことが映ります。</p>
    <div class="form">
     <label class="sr" for="BY">年</label><select id="BY"></select>
     <label class="sr" for="BM">月</label><select id="BM"></select>
@@ -489,10 +507,10 @@ footer .logo .mk{width:44px;height:44px}footer .logo{gap:14px}
     <button class="btn" id="readBtn" type="button">読む</button>
    </div>
    <p class="today" id="today"></p>
-   <p class="note" style="margin-top:26px">生年月日はこのページの中だけで計算に使い、どこにも送信・保存しません。<br>日干から読むのは、あなたの入り口です。本当に必要な五行は、命式全体を見て読み解きます。</p>
+   <p class="note" style="margin-top:26px">生年月日は、このページの中で計算するだけで、どこにも送ったり残したりしません。<br>日干は、あなたを知る入り口です。本当に必要な五行は、命式全体を見て読みときます。</p>
   </div>
   <div class="result fade" id="result" aria-live="polite">
-   <p class="empty">生年月日を選んで「読む」を押すと、<br>あなたの干と、その性質があらわれます。<br>ページも、あなたの五行の色に染まります。</p>
+   <p class="empty">生年月日を選んで「読む」を押すと、<br>あなたの干と、その性格があらわれます。<br>ページも、あなたの五行の色にそまります。</p>
   </div>
  </div>
 </section>
@@ -502,11 +520,11 @@ footer .logo .mk{width:44px;height:44px}footer .logo{gap:14px}
  <div class="wrap ishi">
   <div class="fade">
    <p class="eyebrow">Your Stone</p>
-   <h2 class="h" id="ishiH">あなたの干に、寄り添う石。</h2>
+   <h2 class="h" id="ishiH">あなたの干に、寄りそう石。</h2>
    <div class="tama-wrap"><svg viewBox="0 0 400 400" aria-hidden="true"><g class="rotA" style="transform-origin:200px 200px;animation:spin 120s linear infinite"><circle cx="200" cy="200" r="196" fill="none" stroke="rgba(220,227,230,.18)"/><g id="tShi"></g></g><g style="transform-origin:200px 200px;animation:spin 40s linear infinite"><ellipse cx="200" cy="200" rx="170" ry="54" fill="none" stroke="rgba(220,227,230,.22)" transform="rotate(-18 200 200)"/><circle r="3" fill="#f3efe6" style="filter:drop-shadow(0 0 4px #fff)"><animateMotion dur="18s" repeatCount="indefinite" path="M361.7 147.5A170 54 -18 1 1 38.3 252.5A170 54 -18 1 1 361.7 147.5"/></circle></g></svg><div class="tama" id="tama"></div></div>
    <p class="ishi-name" id="ishiName">―</p>
    <p class="ishi-spec" id="ishiSpec">上で生年月日を読むと、あなたの石があらわれます</p>
-   <p class="ishi-catch">この石は、あなたを変えるためではなく、<br>あなたを思い出すために。</p>
+   <p class="ishi-catch">この石は、あなたを変えるためではなく、<br>本当のあなたを思い出すために。</p>
    <p class="ishi-body" id="ishiBody"></p>
    <p class="ishi-why" id="ishiWhy"></p>
   </div>
@@ -515,7 +533,7 @@ footer .logo .mk{width:44px;height:44px}footer .logo{gap:14px}
   <div class="mezasu fade">
    <p class="eyebrow">Where You Want to Go</p>
    <h2 class="h" style="font-size:clamp(1.4rem,2.6vw,1.9rem)">いま、目指したい方向から。</h2>
-   <p class="lead">日干の石に添える、もう一つの石。いまの自分が大切にしたいことを、ひとつ選んでください。</p>
+   <p class="lead">日干の石にそえる、もうひとつの石。いまの自分が大切にしたいことを、ひとつ選んでください。</p>
    <div class="mz-grid" id="mz"></div>
    <div class="mz-out" id="mzOut" aria-live="polite"></div>
   </div>
@@ -528,11 +546,11 @@ footer .logo .mk{width:44px;height:44px}footer .logo{gap:14px}
   <div class="fade">
    <p class="eyebrow">Stone Notes</p>
    <h2 class="h">石の手帖</h2>
-   <p class="lead">石の名前、和名、結晶のかたち、硬さ。鉱物としての素顔と、言い伝えられてきた意味を、ひとつずつ。</p>
+   <p class="lead">石の名前、和名、結晶の形、かたさ。鉱物としての顔と、言い伝えられてきた意味を、ひとつずつ。</p>
   </div>
   <nav class="techo-list fade" aria-label="石の手帖">
    <a href="/articles/shichusuimei-stones"><span class="lat">Four Pillars</span><b>四柱推命と守護石　十干の石</b><small>日干と五行の色で選ぶ</small></a>
-   <a href="/articles/powerstone-meaning-list"><span class="lat">Stone Index</span><b>パワーストーンの意味一覧（167種）</b><small>和名・結晶系・硬度</small></a>
+   <a href="/articles/powerstone-meaning-list"><span class="lat">Stone Index</span><b>パワーストーンの意味一覧（167種）</b><small>和名・結晶の形・かたさ</small></a>
    <a href="/articles/beginner-powerstone"><span class="lat">First Stone</span><b>はじめての一本の選び方</b><small>迎えたあとにすること</small></a>
    <a href="/articles/how-to-wear"><span class="lat">How to Wear</span><b>つけ方・右手と左手・置き方</b><small>寝るとき、お風呂、形の意味</small></a>
    <a href="/articles/cleansing"><span class="lat">Care</span><b>浄化の方法と、苦手な石</b><small>石ごとの注意</small></a>
@@ -552,14 +570,14 @@ footer .logo .mk{width:44px;height:44px}footer .logo{gap:14px}
   <div class="fade">
    <p class="eyebrow">Welcome Your Stone</p>
    <h2 class="h">あなたのための一本を、迎える。</h2>
-   <p class="lead">日干の石は、入り口の一本。命式全体と、いまのあなたの願いを重ねて、あなたのためだけの組み合わせを考えます。</p>
+   <p class="lead">日干の石は、はじめの一本。命式全体と、いまのあなたの願いを合わせて、あなただけの組み合わせを考えます。</p>
   </div>
   <div class="flow fade">
-   <div><p class="n">i.</p><h3>命式を読む</h3><p>生年月日から命式を出し、日干の石と、命式全体から読む「あなたに必要な五行」を確かめます。</p></div>
-   <div><p class="n">ii.</p><h3>願いをひとつ聞く</h3><p>願いはひとつにしぼるほど、叶いやすいと言われます。いま、いちばん大切にしたいことを伺います。</p></div>
-   <div><p class="n">iii.</p><h3>相性を確かめて結ぶ</h3><p>一緒に持たないほうがよいとされる組み合わせを外して、あなたの一本を選びます。</p></div>
+   <div><p class="n">i.</p><h3>命式を読む</h3><p>生年月日から命式を出し、日干の石と、命式全体から見た「あなたに必要な五行」をたしかめます。</p></div>
+   <div><p class="n">ii.</p><h3>願いをひとつ聞く</h3><p>願いはひとつにしぼるほど、かないやすいと言われます。いま、いちばん大切にしたいことをうかがいます。</p></div>
+   <div><p class="n">iii.</p><h3>相性をたしかめて結ぶ</h3><p>一緒に持たないほうがよいとされる組み合わせをさけて、あなたの一本を選びます。</p></div>
   </div>
-  <p class="promise fade">石の値段と、あなたの価値は関係ありません。<small>値段と石の力は関係ないと言われます。だから、たくさんはおすすめしません。<br>あなたに必要な一本だけを。</small></p>
+  <p class="promise fade">石の値段と、あなたの価値は関係ありません。<small>値段と石の力は関係ないと言われます。だから、たくさんはすすめません。<br>あなたに必要な一本だけを。</small></p>
   <form class="inq fade" id="inq" novalidate>
    <h3>ご相談</h3>
    <div class="row"><label>お名前<input name="name" autocomplete="name" required></label><label>メールアドレス<input name="email" type="email" autocomplete="email" required></label></div>
@@ -582,8 +600,8 @@ footer .logo .mk{width:44px;height:44px}footer .logo{gap:14px}
   <details><summary>守護石は変わることがありますか？</summary><p>日干の石は生年月日から出すので、一生変わりません。いま大切にしたいことに合わせた石は「目指したい方向から」で選び、一緒に持つのもおすすめです。</p></details>
   <details><summary>石は何個まで一緒に持っていいですか？</summary><p>ブレスレットなら3〜5本くらいが目安と言われています。相性がよくないとされる組み合わせもあるので、迷ったら日干の石を基本にしてください。</p></details>
   <details><summary>高い石ほど力が強いのですか？</summary><p>値段と石の力は関係ないと言われています。心がひかれた石を、大切にしてください。</p></details>
-  <details><summary>石がくすんできました。</summary><p>石がくすんで見えるのは疲れのサインと言われます。浄化してあげましょう。それでも戻らないときは、役目を終えたと考え、感謝して自然に還すこともあります。</p></details>
-  <details><summary>入力した生年月日はどこかに保存されますか？</summary><p>「自分を読む」で選んだ生年月日は、お使いのブラウザの中だけで計算に使い、どこにも送信・保存しません。</p></details>
+  <details><summary>石がくすんできました。</summary><p>石がくすんで見えるのは疲れのサインと言われます。浄化してあげましょう。それでも戻らないときは、役目を終えたと考え、感謝して土にかえすこともあります。</p></details>
+  <details><summary>入力した生年月日はどこかに保存されますか？</summary><p>「自分を読む」で選んだ生年月日は、このページの中で計算するだけで、どこにも送ったり残したりしません。</p></details>
   </div>
  </div>
 </section>
@@ -591,9 +609,9 @@ footer .logo .mk{width:44px;height:44px}footer .logo{gap:14px}
 <section class="pad omoi" id="omoi">
  <div class="wrap fade">
   <p class="eyebrow" style="justify-content:center">Our Belief</p>
-  <h2 class="h" style="margin-bottom:60px">石に人生を委ねるのではなく、<br>石とともに、自分の足で。</h2>
+  <h2 class="h" style="margin-bottom:60px">石に人生をまかせるのではなく、<br>石とともに、自分の足で。</h2>
   <p class="tate"><span>自分を知る。</span><span>自分を受け入れる。</span><span>自分の可能性を信じる。</span></p>
-  <p class="omoi-end">命を知ることから、未来を、自分で選びはじめる。<br>東洋の叡智と石の守りを、あなたらしい人生の歩みに。</p>
+  <p class="omoi-end">命を知ることから、未来を自分で選びはじめる。<br>東洋に伝わる知恵と石のお守りを、あなたらしい毎日に。</p>
   <div class="yurai">
    <div class="seal" aria-hidden="true"></div>
    <p class="eyebrow" style="justify-content:center">Origin of the Name</p>
@@ -616,7 +634,6 @@ footer .logo .mk{width:44px;height:44px}footer .logo{gap:14px}
  <a class="logo" href="#top"><span class="mk"><i></i></span><span class="wm"><b>瓊兆</b><small>KEICHO</small></span></a>
  <p>石の意味は言い伝えや考え方のひとつで、効果を保証するものではありません。<br>体や心の不調は、医療機関にご相談ください。</p>
  <p class="fl"><a href="/articles/">石の手帖</a><a href="/articles/powerstone-meaning-list">パワーストーンの意味一覧</a><a href="/articles/shichusuimei-stones">四柱推命と守護石</a></p>
- <p style="margin-top:18px;font-size:.68rem;opacity:.7">写真：メトロポリタン美術館 Open Access（CC0）</p>
 </footer>
 
 <script>
@@ -624,16 +641,16 @@ footer .logo .mk{width:44px;height:44px}footer .logo{gap:14px}
 const FORM_ENDPOINT="";
 
 const JK=[
- {k:"甲",y:"きのえ",g:"陽木",sym:"樹木・大木",kw:"向上心・まっすぐ・素直・成長",nat:"天に向かってまっすぐ伸びる大木。向上心があり、決めたら一直線。素直で、曲がったことが嫌いな人。",tt:"甲木参天",tj:"甲は天を衝く大木。",st:"翡翠",col:"緑",sd:"古来、強い護符や魔除けとされてきた石。中国では五徳（仁・義・礼・智・勇）を高める石として大切にされ、理想や夢を実現する力をくれると言われます。",c:["#7fd39a","#1d5a3a"]},
- {k:"乙",y:"きのと",g:"陰木",sym:"草・花・蔦",kw:"柔軟・健気・協調性・粘り強さ",nat:"縦にも横にも伸びる草花。健気な頑張り屋で、花を咲かせて周りを楽しませる。踏まれても生える、逆境に強い人。",tt:"乙木雖柔",tj:"乙は柔らかい草木。けれど、硬い土をも制する力を持つ。",st:"アベンチュリン",col:"緑",sd:"森林浴のような、ナチュラルなエネルギーのグリーンの石。頑張りすぎて疲れたときに心身をゆるめ、家庭や人間関係をおだやかにすると言われます。",c:["#9fe0a8","#2d6a45"]},
- {k:"丙",y:"ひのえ",g:"陽火",sym:"太陽・光",kw:"明るさ・楽天的・華やか・人気者",nat:"空に輝く太陽。明るく楽天的で、気持ちの切り替えが早い。人が集まるにぎやかな場所が好きな人気者。",tt:"丙火猛烈",tj:"丙は純陽の火。霜や雪さえ侮るほどの勢い。",st:"サンストーン",col:"オレンジ",sd:"ギリシャでは古くから「太陽の石」「勝利の石」。新しい可能性に向かって動くときに、リーダーシップや決断力を生むと言われます。",care:"水・塩・日光など、苦手なものがない丈夫な石です。",c:["#ffc68a","#a8471c"]},
- {k:"丁",y:"ひのと",g:"陰火",sym:"灯火・月・星",kw:"繊細・内なる情熱・集中力・神秘",nat:"暗い部屋を照らす灯火、月や星。控えめで慎重に見えて内に情熱を秘め、一度火がつくと燃やしきる集中力を持つ人。",tt:"丁火柔中",tj:"丁は柔らかで中庸の火。内に明るく、やわらかく融け合う。",st:"ガーネット",col:"赤",sd:"熟したざくろのような真紅の石。身体の芯から温めて新しい活力をくれ、冬の時代が春に変わるような前向きな変化をもたらすと言われます。",care:"塩分に弱い石です。塩での浄化は避けましょう。",c:["#e2606a","#5a0f1a"]},
- {k:"戊",y:"つちのえ",g:"陽土",sym:"山・岩",kw:"信念・忍耐・安定・頼られる",nat:"動かない大きな山。信念が固く、忍耐強い。「この人に相談すれば大丈夫」と思わせる安心感を持つ人。",tt:"戊土固重",tj:"戊は堅固で重厚。中庸を得て正しく、万物の命を司る。",st:"ジャスパー",col:"茶",sd:"大地が持つ、どっしりとしたエネルギーの石。周りに左右されない自分をつくる土台となり、現実の問題としっかり向き合えるよう導くと言われます。",care:"水・塩・日光にも強い丈夫な石です。",c:["#d09a68","#5a3218"]},
- {k:"己",y:"つちのと",g:"陰土",sym:"田園・大地",kw:"愛情深さ・努力家・多芸多才・順応性",nat:"作物を育てる田園の大地。深い愛情で人を包み、種をまけば実らせる努力家。順応性が高く、決めたことは最後までやり抜く人。",tt:"己土卑湿",tj:"己は低く湿った土。中正を守り、あらゆるものを蓄える。",st:"シトリン",col:"黄",sd:"富貴と繁栄、人間関係を豊かにする「豊穣のクリスタル」。昔から商売繁盛の石とされ、エネルギーを循環させると言われます。",care:"直射日光に弱い石です。日光浴は短めにしましょう。",c:["#ffe59a","#b8801c"]},
- {k:"庚",y:"かのえ",g:"陽金",sym:"刀・鉱石",kw:"負けず嫌い・ストイック・正義感・即断即決",nat:"磨くほどに光る刃、鉱石。常に己を磨くストイックさと、鋭い洞察力、強い正義感を持つ人。",tt:"庚金帯煞",tj:"庚は鋭い金。水を得れば清らかに、火を得れば鋭くなる。",st:"ヘマタイト",col:"銀",sd:"鉄鉱石の一種で、古代ローマの兵士がお守りにしたと伝わる石。意志を強くし、勝負のときに最後まで力を尽くせるよう支えると言われます。",care:"水・塩に弱い石です。水や塩での浄化は避けましょう。",c:["#d0d4dc","#2a2c33"]},
- {k:"辛",y:"かのと",g:"陰金",sym:"宝石・貴石",kw:"気品・美意識・独特の感性・きめ細やか",nat:"宝石、貴石。生まれながらの気品と美意識で人を惹きつけ、常識にとらわれない発想を持つ人。",tt:"辛金軟弱",tj:"辛は柔らかな金。温かく潤い、清らか。水に洗われて光る。",st:"水晶",col:"白",sd:"日本の国石。純粋と浄化の石で、災いから持ち主を守り、開運へ導く万能の石と言われます。ほかの石の個性を整える、組み合わせの調整役にも。",c:["#ffffff","#aebcd4"]},
- {k:"壬",y:"みずのえ",g:"陽水",sym:"大河・海",kw:"頭の回転・柔軟・思いやり・行動力",nat:"形を変えて流れる大河、海。頭の回転が早く柔軟で、人の心に寄り添う。すぐに動く行動力を持つ人。",tt:"壬水通河",tj:"壬は天の河に通じる。剛健で中庸の徳を備え、流れは滞らず巡る。",st:"ラピスラズリ",col:"紺",sd:"澄み切った夜空を思わせる、深い紺の石。持つ人の奥にある問題に気づかせて解決へ導き、自分が進むべき本道に気づかせると言われます。",care:"水・塩に弱く、直射日光も嫌う繊細な石です。",c:["#5a72d8","#101a5a"]},
- {k:"癸",y:"みずのと",g:"陰水",sym:"雨・露・霧",kw:"正直・穏やか・感受性・芸術",nat:"静かに降る雨、露、霧。正直で穏やか、感受性が豊かで、芸術や音楽に才能を持つ人。自分より人を先にしがち。",tt:"癸水至弱",tj:"癸は最も弱い水。けれど天の河にまで達し、雲雨となって神のような功を成す。",st:"ソーダライト",col:"紺",sd:"藍色をたたえた静かなブルーの石。恐れを取り除いて勇気と希望をくれ、夢や目標に向けた努力を応援すると言われます。",care:"水に弱く、塩分にもあまり強くない石です。",c:["#6a88d0","#1a2a5a"]}
+ {k:"甲",y:"きのえ",g:"陽木",sym:"樹木・大木",kw:"向上心・まっすぐ・素直・成長",nat:"天に向かってまっすぐ伸びる大木。向上心があり、決めたら一直線。素直で、曲がったことが嫌いな人。",tt:"甲木参天",tj:"甲は、天までとどくほどの大きな木。",st:"翡翠",col:"緑",sd:"古来、強い護符や魔除けとされてきた石。中国では五徳（仁・義・礼・智・勇）を高める石として大切にされ、理想や夢を実現する力をくれると言われます。",c:["#7fd39a","#1d5a3a"]},
+ {k:"乙",y:"きのと",g:"陰木",sym:"草・花・蔦",kw:"柔軟・健気・協調性・粘り強さ",nat:"縦にも横にも伸びる草花。健気な頑張り屋で、花を咲かせて周りを楽しませる。踏まれても生える、逆境に強い人。",tt:"乙木雖柔",tj:"乙は、やわらかな草花。けれど、かたい土さえ割って伸びる力を持つ。",st:"アベンチュリン",col:"緑",sd:"森林浴のような、ナチュラルなエネルギーのグリーンの石。頑張りすぎて疲れたときに心身をゆるめ、家庭や人間関係をおだやかにすると言われます。",c:["#9fe0a8","#2d6a45"]},
+ {k:"丙",y:"ひのえ",g:"陽火",sym:"太陽・光",kw:"明るさ・楽天的・華やか・人気者",nat:"空に輝く太陽。明るく楽天的で、気持ちの切り替えが早い。人が集まるにぎやかな場所が好きな人気者。",tt:"丙火猛烈",tj:"丙は、まじりけのない陽の火。霜や雪にも負けない勢い。",st:"サンストーン",col:"オレンジ",sd:"ギリシャでは古くから「太陽の石」「勝利の石」。新しい可能性に向かって動くときに、リーダーシップや決断力を生むと言われます。",care:"水・塩・日光など、苦手なものがない丈夫な石です。",c:["#ffc68a","#a8471c"]},
+ {k:"丁",y:"ひのと",g:"陰火",sym:"灯火・月・星",kw:"繊細・内なる情熱・集中力・神秘",nat:"暗い部屋を照らす灯火、月や星。控えめで慎重に見えて内に情熱を秘め、一度火がつくと燃やしきる集中力を持つ人。",tt:"丁火柔中",tj:"丁は、やわらかで、ほどよい火。内側があかるく、まわりとやさしくとけあう。",st:"ガーネット",col:"赤",sd:"熟したざくろのような真紅の石。身体の芯から温めて新しい活力をくれ、冬の時代が春に変わるような前向きな変化をもたらすと言われます。",care:"塩分に弱い石です。塩での浄化は避けましょう。",c:["#e2606a","#5a0f1a"]},
+ {k:"戊",y:"つちのえ",g:"陽土",sym:"山・岩",kw:"信念・忍耐・安定・頼られる",nat:"動かない大きな山。信念が固く、忍耐強い。「この人に相談すれば大丈夫」と思わせる安心感を持つ人。",tt:"戊土固重",tj:"戊は、かたく、どっしりとした土。かたよらず正しく、すべての命をささえる。",st:"ジャスパー",col:"茶",sd:"大地が持つ、どっしりとしたエネルギーの石。周りに左右されない自分をつくる土台となり、現実の問題としっかり向き合えるよう導くと言われます。",care:"水・塩・日光にも強い丈夫な石です。",c:["#d09a68","#5a3218"]},
+ {k:"己",y:"つちのと",g:"陰土",sym:"田園・大地",kw:"愛情深さ・努力家・多芸多才・順応性",nat:"作物を育てる田園の大地。深い愛情で人を包み、種をまけば実らせる努力家。順応性が高く、決めたことは最後までやり抜く人。",tt:"己土卑湿",tj:"己は、低くしめった土。かたよらず、あらゆるものをたくわえる。",st:"シトリン",col:"黄",sd:"富貴と繁栄、人間関係を豊かにする「豊穣のクリスタル」。昔から商売繁盛の石とされ、エネルギーを循環させると言われます。",care:"直射日光に弱い石です。日光浴は短めにしましょう。",c:["#ffe59a","#b8801c"]},
+ {k:"庚",y:"かのえ",g:"陽金",sym:"刀・鉱石",kw:"負けず嫌い・ストイック・正義感・即断即決",nat:"磨くほどに光る刃、鉱石。常に己を磨くストイックさと、鋭い洞察力、強い正義感を持つ人。",tt:"庚金帯煞",tj:"庚は、するどい金。水にふれれば清らかに、火にふれればさらにするどくなる。",st:"ヘマタイト",col:"銀",sd:"鉄鉱石の一種で、古代ローマの兵士がお守りにしたと伝わる石。意志を強くし、勝負のときに最後まで力を尽くせるよう支えると言われます。",care:"水・塩に弱い石です。水や塩での浄化は避けましょう。",c:["#d0d4dc","#2a2c33"]},
+ {k:"辛",y:"かのと",g:"陰金",sym:"宝石・貴石",kw:"気品・美意識・独特の感性・きめ細やか",nat:"宝石、貴石。生まれながらの気品と美意識で人を惹きつけ、常識にとらわれない発想を持つ人。",tt:"辛金軟弱",tj:"辛は、やわらかな金。あたたかく、うるおい、清らか。水に洗われてかがやく。",st:"水晶",col:"白",sd:"日本の国石。純粋と浄化の石で、災いから持ち主を守り、開運へ導く万能の石と言われます。ほかの石の個性を整える、組み合わせの調整役にも。",c:["#ffffff","#aebcd4"]},
+ {k:"壬",y:"みずのえ",g:"陽水",sym:"大河・海",kw:"頭の回転・柔軟・思いやり・行動力",nat:"形を変えて流れる大河、海。頭の回転が早く柔軟で、人の心に寄り添う。すぐに動く行動力を持つ人。",tt:"壬水通河",tj:"壬は、天の川につながる大きな水。強く、かたよらず、とどまらずにめぐる。",st:"ラピスラズリ",col:"紺",sd:"澄み切った夜空を思わせる、深い紺の石。持つ人の奥にある問題に気づかせて解決へ導き、自分が進むべき本道に気づかせると言われます。",care:"水・塩に弱く、直射日光も嫌う繊細な石です。",c:["#5a72d8","#101a5a"]},
+ {k:"癸",y:"みずのと",g:"陰水",sym:"雨・露・霧",kw:"正直・穏やか・感受性・芸術",nat:"静かに降る雨、露、霧。正直で穏やか、感受性が豊かで、芸術や音楽に才能を持つ人。自分より人を先にしがち。",tt:"癸水至弱",tj:"癸は、いちばん小さな水。けれど天の川までのぼり、雲や雨となって、大きなめぐみをもたらす。",st:"ソーダライト",col:"紺",sd:"藍色をたたえた静かなブルーの石。恐れを取り除いて勇気と希望をくれ、夢や目標に向けた努力を応援すると言われます。",care:"水に弱く、塩分にもあまり強くない石です。",c:["#6a88d0","#1a2a5a"]}
 ];
 const SHI="子丑寅卯辰巳午未申酉戌亥";
 /* 日の干支：1900年1月1日＝甲戌（60干支の11番目）から数える */
@@ -743,7 +760,7 @@ document.querySelectorAll(".fade").forEach(el=>io.observe(el));
  SV.innerHTML=d+h;
  const I=document.getElementById("gInfo"),wrap=SV.parentElement;
  const show=i=>{const g=G[i];SV.querySelectorAll(".nd").forEach((n,j)=>n.classList.toggle("on",j===i));SV.querySelectorAll(".sei").forEach(p=>p.classList.toggle("on",+p.dataset.i===i));SV.style.setProperty("--gl",g.c);
-  I.innerHTML=`<span class="gk" style="color:${g.c}">${g.k}</span><span class="gs">${g.col}・${g.d}・${g.t}${g.s!=="―"?"・"+g.s:""}</span><dl><div><dt>十干</dt><dd>${g.kan}</dd></div><div><dt>守護石</dt><dd>${g.st}</dd></div></dl><p class="rel">${G[(i+4)%5].k}に生まれ、${G[(i+1)%5].k}を生む。${G[(i+2)%5].k}を抑える。</p>`};
+  I.innerHTML=`<span class="gk" style="color:${g.c}">${g.k}</span><span class="gs">${g.col}・${g.d}・${g.t}${g.s!=="―"?"・"+g.s:""}</span><dl><div><dt>十干</dt><dd>${g.kan}</dd></div><div><dt>守護石</dt><dd>${g.st}</dd></div></dl><p class="rel">${G[(i+4)%5].k}に生まれ、${G[(i+1)%5].k}を生む。${G[(i+2)%5].k}をおさえる。</p>`};
  SV.querySelectorAll(".nd").forEach(n=>{n.onclick=()=>show(+n.dataset.i);n.onmouseenter=()=>show(+n.dataset.i);n.onkeydown=e=>{if(e.key==="Enter")show(+n.dataset.i)}});
  show(0)})();
 
@@ -792,6 +809,13 @@ F.onsubmit=async e=>{e.preventDefault();if(!FORM_ENDPOINT)return;
  try{const r=await fetch(FORM_ENDPOINT,{method:"POST",body:new FormData(F),headers:{Accept:"application/json"}});
   if(r.ok){F.reset();IM.textContent="ありがとうございます。内容を確かめて、ご連絡いたします。"}else throw 0}
  catch(_){IM.textContent="送れませんでした。時間をおいて、もう一度お試しください。";SB.disabled=false}};
+
+/* メニューボタン */
+(()=>{const H=document.getElementById("hd"),B=H.querySelector(".menuBtn"),N=document.getElementById("gnav");
+ const set=o=>{H.classList.toggle("open",o);B.setAttribute("aria-expanded",o);B.setAttribute("aria-label",o?"メニューを閉じる":"メニューを開く");document.body.style.overflow=o?"hidden":""};
+ B.addEventListener("click",()=>set(!H.classList.contains("open")));
+ N.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>set(false)));
+ addEventListener("keydown",e=>{if(e.key==="Escape")set(false)});})();
 </script>
 </body>
 </html>
