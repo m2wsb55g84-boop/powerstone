@@ -131,3 +131,44 @@ h1,h2,h3{font-weight:400!important}
 footer{background:transparent!important;border-top:1px solid var(--line)}
 .brand .logo{width:30px;height:30px;border-radius:0;background:url(/assets/img/keicho-mark.svg) center/contain no-repeat!important;box-shadow:none!important}
 .brand{letter-spacing:.34em}
+
+/* ===== v13：トップページと同じ生成り×紺 ===== */
+:root{--ink:#f3edd5;--ink2:#f8f3e2;--gold:#8a6f45;--gold2:#6b5636;--white:#1e2142;--muted:#6f6859;--text:#3d3b45;--line:rgba(185,167,138,.6);--mincho:"Noto Serif JP",serif;--en:Oswald,sans-serif}
+body{background:#f3edd5!important;color:var(--text);font-family:"Noto Serif JP",serif;font-weight:300}
+a{color:#1e2142}
+.top{background:rgba(243,237,213,.95);border-bottom:1px solid var(--line)}
+.top nav a{color:#1e2142;letter-spacing:.08em}
+.top nav a:hover{color:var(--gold)}
+.brand .logo{filter:brightness(.45) saturate(1.2)}
+.ah{padding:64px 0 34px}
+.ah::before{display:none!important}
+.ah h1{letter-spacing:.08em}
+.ah h1 small{letter-spacing:.1em;color:var(--gold2)}
+.kicker{font-style:normal;font-weight:300;letter-spacing:.2em;font-size:.85rem}
+.lead{color:var(--text)}
+.toc p,.cta-k,.ac-k{font-style:normal;font-weight:300}
+.toc a,.body p a,.body li a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.body h2{letter-spacing:.08em}
+.body h2::before{display:none!important}
+.body h3{letter-spacing:.06em;color:#1e2142}
+.body strong{color:#1e2142;border-bottom-color:var(--gold)}
+.spc::after{display:none}
+.spc{padding:30px 0;grid-template-columns:110px 1fr}
+.spc .ore{width:110px;height:110px;object-fit:cover;display:block}
+/* 写真のない石：磨く前のかけらの形 */
+.gem{width:74px!important;margin:4px auto 0;filter:drop-shadow(0 8px 8px rgba(60,45,30,.28))}
+.gem::before{border-radius:0;box-shadow:none;clip-path:polygon(22% 12%,58% 0,88% 20%,100% 58%,78% 92%,36% 100%,6% 74%,0 38%);background:conic-gradient(from 20deg at 46% 42%,color-mix(in srgb,var(--a) 70%,#fff) 0 12%,var(--a) 12% 27%,color-mix(in srgb,var(--a) 45%,var(--b)) 27% 43%,var(--b) 43% 58%,color-mix(in srgb,var(--b) 72%,#1a1520) 58% 70%,color-mix(in srgb,var(--a) 30%,var(--b)) 70% 85%,color-mix(in srgb,var(--a) 85%,#fff) 85%)}
+.gem::after{border-radius:0;inset:0;filter:none;transform:none;clip-path:polygon(22% 12%,58% 0,46% 42%);background:rgba(255,255,255,.28)}
+.kws i{border-color:var(--line);color:var(--gold2)}
+.tb tbody tr:hover{background:rgba(230,200,175,.25)}
+.cl,.ac{background:#f8f3e2;border-color:transparent}
+.ac::before{display:none}
+.cta{border:0;background:#e6c8af;color:var(--text)}
+.cta-k{color:#5f4a30}
+.btn{border-color:#1e2142!important;color:#1e2142!important;letter-spacing:.1em!important;padding:16px 34px!important}
+.btn:hover{background:#1e2142!important;color:#f3edd5!important}
+.disc{color:var(--muted)}
+.hero{margin:0 0 34px}.hero img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 45%}.hero figcaption{font-size:.74rem;color:var(--muted);margin-top:8px}
+@media(max-width:560px){.top nav{gap:14px}.top nav a{font-size:.74rem;letter-spacing:.02em;white-space:nowrap}.brand{letter-spacing:.12em;white-space:nowrap}.spc{grid-template-columns:76px 1fr;gap:16px;padding:24px 0}.spc .ore{width:76px;height:76px}.spc .gem{width:60px!important}.hero img{aspect-ratio:1/1;object-position:50% 50%}.ah{padding:44px 0 26px}.top nav a,.toc a{padding:6px 0;display:inline-block}}
+
+@media(max-width:640px){p,li,td,.lead{word-break:normal;text-wrap:wrap}:not(.tbw)>.tb{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
