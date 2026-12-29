@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://powerstone-six.vercel.app/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://powerstone-six.vercel.app/articles/</loc><lastmod>2026-12-22</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://powerstone-six.vercel.app/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://powerstone-six.vercel.app/articles/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://powerstone-six.vercel.app/articles/powerstone-meaning-list</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://powerstone-six.vercel.app/articles/beginner-powerstone</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://powerstone-six.vercel.app/articles/money-luck-stones</loc><lastmod>2026-12-22</lastmod></url>
@@ -11,5 +11,16 @@
   <url><loc>https://powerstone-six.vercel.app/articles/cleansing</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://powerstone-six.vercel.app/articles/combination</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://powerstone-six.vercel.app/articles/how-to-wear</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://powerstone-six.vercel.app/articles/shichusuimei-stones</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://powerstone-six.vercel.app/articles/shichusuimei-stones</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://powerstone-six.vercel.app/articles/nikkan-kinoe</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://powerstone-six.vercel.app/assets/img/kan/0.webp</image:loc></image:image></url>
+  <url><loc>https://powerstone-six.vercel.app/articles/nikkan-kinoto</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://powerstone-six.vercel.app/assets/img/kan/1.webp</image:loc></image:image></url>
+  <url><loc>https://powerstone-six.vercel.app/articles/nikkan-hinoe</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://powerstone-six.vercel.app/assets/img/kan/2.webp</image:loc></image:image></url>
+  <url><loc>https://powerstone-six.vercel.app/articles/nikkan-hinoto</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://powerstone-six.vercel.app/assets/img/kan/3.webp</image:loc></image:image></url>
+  <url><loc>https://powerstone-six.vercel.app/articles/nikkan-tsuchinoe</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://powerstone-six.vercel.app/assets/img/kan/4.webp</image:loc></image:image></url>
+  <url><loc>https://powerstone-six.vercel.app/articles/nikkan-tsuchinoto</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://powerstone-six.vercel.app/assets/img/kan/5.webp</image:loc></image:image></url>
+  <url><loc>https://powerstone-six.vercel.app/articles/nikkan-kanoe</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://powerstone-six.vercel.app/assets/img/kan/6.webp</image:loc></image:image></url>
+  <url><loc>https://powerstone-six.vercel.app/articles/nikkan-kanoto</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://powerstone-six.vercel.app/assets/img/kan/7.webp</image:loc></image:image></url>
+  <url><loc>https://powerstone-six.vercel.app/articles/nikkan-mizunoe</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://powerstone-six.vercel.app/assets/img/kan/8.webp</image:loc></image:image></url>
+  <url><loc>https://powerstone-six.vercel.app/articles/nikkan-mizunoto</loc><lastmod>2026-12-30</lastmod><image:image><image:loc>https://powerstone-six.vercel.app/assets/img/kan/9.webp</image:loc></image:image></url>
+  <url><loc>https://powerstone-six.vercel.app/privacy</loc><lastmod>2026-12-30</lastmod></url>
 </urlset>
