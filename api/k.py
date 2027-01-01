@@ -3,6 +3,7 @@
 #   POST ?x=buy Stripeの支払い画面を作ってURLを返す（値段と在庫はこちらで決める）
 #   GET 集計（合言葉） ／ GET ?x=orders 注文の一覧（合言葉） ／ GET ?x=shop お店に出すランキングとおすすめ（公開）
 # 注文は「番号・商品・金額・状態・追跡番号・メモ」だけ。お客さまの名前や住所は保存せず、Stripeの画面で見る。
+# 環境変数（ADMIN_KEY・STRIPE_*・KV_*）はVercelに入れてある。変えたら公開し直すと反映される。
 # 保存するのは「期間ごとの回数」だけ。IPアドレス・名前・生年月日・診断結果は保存しない。
 import os, json, time, hmac, hashlib, re, urllib.request, urllib.parse
 from datetime import datetime, timedelta, timezone
