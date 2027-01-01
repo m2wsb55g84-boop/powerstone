@@ -12,10 +12,11 @@ const JK=[
  {k:"戊",y:"つちのえ",g:"陽土",sym:"山・岩",kw:"信念・忍耐・安定・頼られる",nat:"動かない大きな山。信念が固く、忍耐強い。「この人に相談すれば大丈夫」と思わせる安心感を持つ人。",tt:"戊土固重",tj:"戊は、かたく、どっしりとした土。かたよらず正しく、すべての命をささえる。",st:"ジャスパー",col:"茶",sd:"大地が持つ、どっしりとしたエネルギーの石。周りに左右されない自分をつくる土台となり、現実の問題としっかり向き合えるよう導くと言われます。",care:"水・塩・日光にも強い丈夫な石です。",c:["#d09a68","#5a3218"]},
  {k:"己",y:"つちのと",g:"陰土",sym:"田園・大地",kw:"愛情深さ・努力家・多芸多才・順応性",nat:"作物を育てる田園の大地。深い愛情で人を包み、種をまけば実らせる努力家。順応性が高く、決めたことは最後までやり抜く人。",tt:"己土卑湿",tj:"己は、低くしめった土。かたよらず、あらゆるものをたくわえる。",st:"シトリン",col:"黄",sd:"富貴と繁栄、人間関係を豊かにする「豊穣のクリスタル」。昔から商売繁盛の石とされ、エネルギーを循環させると言われます。",care:"直射日光に弱い石です。日光浴は短めにしましょう。",c:["#ffe59a","#b8801c"]},
  {k:"庚",y:"かのえ",g:"陽金",sym:"刀・鉱石",kw:"負けず嫌い・ストイック・正義感・即断即決",nat:"磨くほどに光る刃、鉱石。常に己を磨くストイックさと、鋭い洞察力、強い正義感を持つ人。",tt:"庚金帯煞",tj:"庚は、するどい金。水にふれれば清らかに、火にふれればさらにするどくなる。",st:"ヘマタイト",col:"銀",sd:"鉄鉱石の一種で、古代ローマの兵士がお守りにしたと伝わる石。意志を強くし、勝負のときに最後まで力を尽くせるよう支えると言われます。",care:"水・塩に弱い石です。水や塩での浄化は避けましょう。",c:["#d0d4dc","#2a2c33"]},
- {k:"辛",y:"かのと",g:"陰金",sym:"宝石・貴石",kw:"気品・美意識・独特の感性・きめ細やか",nat:"宝石、貴石。生まれながらの気品と美意識で人を惹きつけ、常識にとらわれない発想を持つ人。",tt:"辛金軟弱",tj:"辛は、やわらかな金。あたたかく、うるおい、清らか。水に洗われてかがやく。",st:"水晶",col:"白",sd:"日本の国石。純粋と浄化の石で、災いから持ち主を守り、開運へ導く万能の石と言われます。ほかの石の個性を整える、組み合わせの調整役にも。",c:["#ffffff","#aebcd4"]},
+ {k:"辛",y:"かのと",g:"陰金",sym:"宝石・貴石",kw:"気品・美意識・独特の感性・きめ細やか",nat:"宝石、貴石。生まれながらの気品と美意識で人を惹きつけ、常識にとらわれない発想を持つ人。",tt:"辛金軟弱",tj:"辛は、やわらかな金。あたたかく、うるおい、清らか。水に洗われてかがやく。",st:"水晶",col:"白",sd:"日本で古くから親しまれてきた石。純粋と浄化の石で、災いから持ち主を守り、開運へ導く万能の石と言われます。ほかの石の個性を整える、組み合わせの調整役にも。",c:["#ffffff","#aebcd4"]},
  {k:"壬",y:"みずのえ",g:"陽水",sym:"大河・海",kw:"頭の回転・柔軟・思いやり・行動力",nat:"形を変えて流れる大河、海。頭の回転が早く柔軟で、人の心に寄り添う。すぐに動く行動力を持つ人。",tt:"壬水通河",tj:"壬は、天の川につながる大きな水。強く、かたよらず、とどまらずにめぐる。",st:"ラピスラズリ",col:"紺",sd:"澄み切った夜空を思わせる、深い紺の石。持つ人の奥にある問題に気づかせて解決へ導き、自分が進むべき本道に気づかせると言われます。",care:"水・塩に弱く、直射日光も嫌う繊細な石です。",c:["#5a72d8","#101a5a"]},
  {k:"癸",y:"みずのと",g:"陰水",sym:"雨・露・霧",kw:"正直・穏やか・感受性・芸術",nat:"静かに降る雨、露、霧。正直で穏やか、感受性が豊かで、芸術や音楽に才能を持つ人。自分より人を先にしがち。",tt:"癸水至弱",tj:"癸は、いちばん小さな水。けれど天の川までのぼり、雲や雨となって、大きなめぐみをもたらす。",st:"ソーダライト",col:"紺",sd:"藍色をたたえた静かなブルーの石。恐れを取り除いて勇気と希望をくれ、夢や目標に向けた努力を応援すると言われます。",care:"水に弱く、塩分にもあまり強くない石です。",c:["#6a88d0","#1a2a5a"]}
 ];
+const GOODS=["jade", "aventurine", "sunstone", "garnet", "jasper", "citrine", "hematite", "crystal", "lapis", "sodalite"];
 const SHI="子丑寅卯辰巳午未申酉戌亥";
 /* 日の干支：1900年1月1日＝甲戌（60干支の11番目）から数える */
 function dayKanshi(y,m,d){const n=Math.round((Date.UTC(y,m-1,d)-Date.UTC(1900,0,1))/864e5);const i=((10+n)%60+60)%60;return{stem:i%10,name:JK[i%10].k+SHI[i%12]}}
@@ -76,6 +77,7 @@ $('notes').innerHTML=NOTES.map((n,i)=>`<li><a href="/articles/${n[0]}"><span cla
 const PC=[["One Strand","あなたの一連ブレス","瓊兆が結びます","ストーンリーディングで選んだ石を、一連のブレスレットに結びます。ご希望は下のご相談からどうぞ。",["strand","白い石と瑠璃の一連ブレス"],"#inq","相談する",0],
  ["Custom","カスタムブレス",SHOP_NAME,"石と石のあいだに、シルバーやゴールドのモチーフをはさむブレスレット。モチーフは付けかえられます。",["custom","ガーネットと銀のクロスのブレス"],"","見に行く",1],
  ["Gold & Silver","金と銀のアクセサリー",SHOP_NAME,"パワーストーンと合わせて身につける、金と銀のアクセサリーです。",["metal","金と銀の輪のアクセサリー"],"","見に行く",1]];
+$('shopRow').innerHTML=JK.map((j,i)=>`<a href="/shop/${GOODS[i]}"><img src="assets/img/shop/${GOODS[i]}-s.webp" width="480" height="480" alt="${j.st}のブレスレットのイメージ" loading="lazy" decoding="async"><small>${j.k}　${j.sym}</small>${j.st}</a>`).join('');
 $('pcGrid').innerHTML=PC.map(p=>`<div class="pc"><div class="pic"><img src="assets/img/pieces/${p[4][0]}.webp" alt="${p[4][1]}" loading="lazy" decoding="async"></div><p class="cap">${p[0]}</p><h3>${p[1]}</h3><p class="who">${p[2]}</p><p>${p[3]}</p>${p[7]?(SHOP_URL?`<a class="btn" href="${SHOP_URL}" target="_blank" rel="noopener">${p[6]}</a>`:`<p class="soon">準備中です</p>`):`<a class="btn" href="${p[5]}">${p[6]}</a>`}</div>`).join('');
 
 /* 写真の代わり：夕空にブレスレット */
@@ -92,7 +94,7 @@ const IMG=i=>`assets/img/kan/${i}.webp`;
 function showStone(i){const j=JK[i],A=$("tamaA"),B=$("tamaB"),N=A.classList.contains("on")?B:A,O=N===A?B:A;
  N.onload=()=>{N.classList.add("on");O.classList.remove("on")};N.alt=`${j.sym}の景色と、${j.st}の原石`;O.alt="";N.src=IMG(i);$("tamaK").textContent=j.k;$("tamaS").textContent=j.sym;
  $("ishiName").textContent=j.st;$("ishiSpec").textContent=(SPEC[j.st]||"").replace(/｜/g,"　");
- $("ishiBody").textContent=j.sd+(j.care?"　"+j.care:"");$("ishiGo").hidden=false;$("ishiMore").innerHTML=`<a href="/articles/nikkan-${SLUG[i]}">${j.k}の人の性格と、${j.st}をくわしく読む</a>`;
+ $("ishiBody").textContent=j.sd+(j.care?"　"+j.care:"");$("ishiGo").hidden=false;$("ishiMore").innerHTML=`<a href="/articles/nikkan-${SLUG[i]}">${j.k}の人の性格と、${j.st}をくわしく読む</a>　<a href="/shop/${GOODS[i]}">${j.st}のブレスレットを見る</a>`;
  $("ishiWhy").textContent=`なぜこの石か ── ${j.k}は${j.g}。${elOf(j)}の五行の色は「${j.col}」。その色をまとい、${j.k}の性質に重なる言い伝えを持つ石を選んでいます。`;
  document.querySelectorAll("#jukkan button").forEach((b,k)=>b.classList.toggle("on",k===i))}
 $("jukkan").innerHTML=JK.map((j,i)=>`<button type="button" data-i="${i}" ><img src="assets/img/kan/t${i}.webp" width="320" height="320" alt="" loading="lazy" decoding="async">${j.k}<em>${j.sym}</em><span>${j.st}</span></button>`).join("");

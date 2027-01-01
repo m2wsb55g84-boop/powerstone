@@ -1,0 +1,32 @@
+/* 石のお店 */
+.shop main{max-width:1160px}
+.shop .body,.shop .rel{max-width:780px;margin-left:auto;margin-right:auto}
+.sh{max-width:640px;margin:34px 0 40px}.sh h1{font-size:clamp(1.6rem,4vw,2.5rem);line-height:1.5;margin:.3em 0;text-align:left}.sh .kicker{margin:0;justify-content:flex-start}.sh p{margin:.6em 0}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:34px 20px}
+.pgrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pcard{display:block;text-decoration:none;color:inherit;border:0}
+.pcard img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;margin-bottom:12px;transition:opacity .3s}.pcard:hover img{opacity:.86}
+.pcard:focus-visible,.buy:focus-visible{outline:2px solid #1d2145;outline-offset:4px}
+.pcard b{display:block;font-weight:500;font-size:1.05rem}.pk{display:block;font-size:.78rem;color:#6d6452}
+.pp{display:block;margin-top:2px;font-size:.95rem}.pp small,.price small{font-size:.72rem;color:#6d6452;margin-left:.6em}
+.snote{font-size:.82rem;color:#6d6452;margin-top:34px}
+.pd{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start;margin:22px 0 60px}
+.pd figure{margin:0}.pd figure img{display:block;width:100%;height:auto}.pd figcaption{font-size:.74rem;color:#6d6452;margin-top:8px}
+.pd h1{font-size:clamp(1.45rem,3vw,2rem);line-height:1.5;margin:.1em 0 .3em;text-align:left}
+.pen{font:italic 1.05rem "Playfair Display",serif;color:#6d6452;margin:0}.pd .pk{margin:0}
+.price{font-size:1.5rem;margin:22px 0 18px}
+.buy{display:block;text-align:center;padding:16px;background:#1d2145;color:#fbf7ea!important;text-decoration:none;border:1px solid #1d2145;margin:0}
+.buy:hover{background:#2c3263}.buy.off{background:none;color:#6d6452!important;border-color:#c9bd9c}
+.bn{font-size:.78rem;color:#6d6452;margin:10px 0 26px}
+.pd dl{margin:0;border-top:1px solid #d8cdae}.pd dl div{display:grid;grid-template-columns:6.5em 1fr;gap:10px;padding:10px 0;border-bottom:1px solid #d8cdae;font-size:.88rem}.pd dt{color:#6d6452}.pd dd{margin:0}
+@media(max-width:700px){.pd{grid-template-columns:minmax(0,1fr)}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}.pgrid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.pcard b{font-size:.95rem}}
+@media(min-width:1000px){.pgrid:not(.three){grid-template-columns:repeat(5,minmax(0,1fr))}}
+.kws{font-size:1.05rem;letter-spacing:.12em;border-bottom:1px solid #d8cdae;padding-bottom:18px;margin:0 0 10px}
+.pairs{list-style:none;padding:0;margin:14px 0}.pairs li{display:grid;grid-template-columns:9.5em 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #d8cdae}.pairs b{font-weight:500}.pairs span{color:#5d5648}
+@media(max-width:560px){.pairs li{grid-template-columns:1fr;gap:2px}}
+.shop .acards{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:560px){.shop .acards{grid-template-columns:minmax(0,1fr)}}
+.shh{font-size:1.35rem;font-weight:500;margin:0 0 4px}.shp{margin:0 0 24px;font-size:.9rem;color:#5d5648}#all{margin-top:80px;scroll-margin-top:90px}
+.flt{margin:0 0 30px}.flt>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.flt span{font-size:.8rem;color:#6d6452;min-width:5em}
+.flt button{font:inherit;font-size:.88rem;color:#1d2145;background:none;border:1px solid #c9bd9c;padding:9px 16px;min-height:44px;cursor:pointer}.flt button[aria-pressed=true]{background:#1d2145;color:#fbf7ea;border-color:#1d2145}.flt button:focus-visible{outline:2px solid #1d2145;outline-offset:3px}
+#cnt{font-size:.85rem;color:#6d6452;margin:6px 0 0}.pcard[hidden]{display:none}
+@media(max-width:560px){.flt span{width:100%}.flt button{padding:9px 13px}}
