@@ -13,7 +13,21 @@
 <main>
 <form id="login"><h1>合言葉を入れてください</h1><label for="key">合言葉</label><input id="key" type="password" autocomplete="current-password" required><button type="submit">開く</button><p id="msg" role="alert"></p></form>
 <div id="app" hidden>
-<p id="demo" class="demo" hidden>これは見本の数字です。本物のアクセスではありません。</p>
+<p id="demo" class="demo" hidden>これは見本です。数字も注文も本物ではありません。</p>
+<nav class="tabs" id="tabs" aria-label="管理メニュー"><button type="button" data-v="o">注文<i id="badge" hidden></i></button><button type="button" data-v="r">売れ筋</button><button type="button" data-v="p">今月のおすすめ</button><button type="button" data-v="s">在庫と販売</button><button type="button" data-v="a">アクセス</button></nav>
+<p id="note" role="status" class="toast" hidden></p>
+<div id="v-o" hidden>
+<section class="kpis four" id="okpi" aria-label="注文の数字"></section>
+<p class="warnbox" id="nostripe" hidden>Stripeとまだつながっていないので、サイトからの注文は自動では入りません。手で足した注文だけが出ます。</p>
+<section class="card"><div class="h2r"><h2>注文</h2><div class="seg sm" id="ost" role="group" aria-label="状態でしぼる"></div></div><div id="olist"></div></section>
+<section class="card"><details><summary>注文を手で足す（DMや対面で受けた分）</summary><form id="oadd" class="fm"><label>商品<select id="oa-s" required></select></label><label>金額（円）<input id="oa-y" type="number" inputmode="numeric" min="1" max="9999999" required></label><label>メモ<input id="oa-m" maxlength="200" placeholder="例：手首16cm"></label><button type="submit">注文を足す</button><label class="cb"><input type="checkbox" id="oa-d" checked>在庫も1つ減らす</label></form><p class="hint">お客さまの名前や住所は、ここには書かないでください。</p></details></section>
+</div>
+<div id="v-r" hidden><section class="card"><div class="h2r"><h2>売れ筋ランキング</h2><div class="seg sm" id="rper" role="group" aria-label="期間"><button type="button" data-d="30">30日</button><button type="button" data-d="90">3か月</button><button type="button" data-d="0">すべて</button></div></div><div id="rlist"></div></section>
+<section class="card"><h2>いまお店に出ているランキング</h2><div id="rpub"></div><p class="hint">直近3か月で5件以上・3種類以上売れると「売れ筋ランキング」が出ます。それまでは、商品ページが合わせて100回以上見られていれば「よく見られている石」を出します。どちらも足りないうちは何も出しません。</p></section></div>
+<div id="v-p" hidden><section class="card"><h2 id="pttl">今月のおすすめ</h2><p class="hint" id="pst"></p><form id="pform" class="fm col"></form></section></div>
+<div id="v-s" hidden><section class="card"><h2>販売の準備</h2><ul class="ck" id="ck"></ul><div class="btns"><button type="button" id="opn"></button></div><p class="hint" id="opst"></p></section>
+<section class="card"><div class="h2r"><h2>在庫の数</h2><button type="button" class="go" id="stsv" disabled>変えた分を保存</button></div><p class="hint">1以上の石だけ買えるようになります。売れると自動で減り、取り消すと戻ります。</p><div class="sk" id="sk"></div></section></div>
+<div id="v-a" hidden>
 <div class="bar"><div class="seg" id="unit" role="group" aria-label="期間の単位"><button type="button" data-u="d">日</button><button type="button" data-u="w">週</button><button type="button" data-u="m">月</button></div>
 <div class="nav"><button type="button" id="prev" aria-label="前の期間">‹</button><strong id="per" aria-live="polite"></strong><button type="button" id="next" aria-label="次の期間">›</button></div></div>
 <section class="kpis" id="kpis" aria-label="この期間の数字"></section>
@@ -24,7 +38,8 @@
 <details id="zero"><summary></summary><ul></ul></details></section>
 <section class="card"><h2>どこから来たか</h2><div id="src"></div></section>
 <section class="card note"><h2>数字の見方</h2><p>PVはページが開かれた回数、訪問は来てくれた回数です。「読まれた率」は下のほう（全体の7割）まで進んだ割合、「次へ進んだ率」は診断・商品・記事・相談のどれかを押した割合です。</p><p>アドバイスの基準（読まれた率30%、次へ進んだ率10%など）は目安として決めた値です。数が20PVに届かないページは、まだ良し悪しを決めません。</p><p>この管理ページを開いた端末からのアクセスは数えません。</p></section>
+</div>
 </div></main>
-<script src="/assets/admin.js" defer></script>
+<script src="/assets/admin.js" defer></script><script src="/assets/admin-ec.js" defer></script>
 </body>
 </html>
