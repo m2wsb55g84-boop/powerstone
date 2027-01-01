@@ -189,6 +189,7 @@ footer .fl{display:flex;justify-content:center;gap:20px;flex-wrap:wrap}footer .f
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fade{opacity:1;transform:none}.draw *{stroke-dashoffset:0!important}}
 @media(max-width:560px){.jk{gap:6px}.jk button em{font-size:.62rem;letter-spacing:0}.jk button span{font-size:.56rem;letter-spacing:0}}
+.srow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 14px;margin-top:28px}.srow a{font-size:.95rem}.srow img{display:block;width:100%;height:auto;margin-bottom:8px}.srow small{display:block;font-size:.72rem;color:var(--mute)}@media(max-width:860px){.srow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <noscript><style>.fade{opacity:1;transform:none}</style></noscript>
 </head>
@@ -196,7 +197,7 @@ footer .fl{display:flex;justify-content:center;gap:20px;flex-wrap:wrap}footer .f
 <header id="hd">
  <a href="#top" class="mono" aria-label="瓊兆 KEICHO トップへ"><span class="k">K</span><small>KEICHO</small></a>
  <button class="menuBtn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="gnav"><span></span><span></span></button>
- <nav id="gnav" aria-label="目次"><a href="#philosophy">想い</a><a href="#yomu">自分を読む</a><a href="#elements">五行</a><a href="#techo">石の手帖</a><a href="#mukaeru">ストーンリーディング</a><a href="#mondo">問答</a></nav>
+ <nav id="gnav" aria-label="目次"><a href="#philosophy">想い</a><a href="#yomu">自分を読む</a><a href="#elements">五行</a><a href="#techo">石の手帖</a><a href="#mukaeru">ストーンリーディング</a><a href="/shop">石のお店</a><a href="#mondo">問答</a></nav>
 </header>
 
 <main id="top">
@@ -213,7 +214,7 @@ footer .fl{display:flex;justify-content:center;gap:20px;flex-wrap:wrap}footer .f
 
 <section class="peach sec" id="philosophy">
  <div class="post">
-  <div class="photo fade"><img src="assets/img/pieces/strand.webp" width="900" height="1200" alt="白い石と瑠璃の一連ブレスと、ラピスラズリの原石" loading="lazy" decoding="async"></div>
+  <div class="photo fade"><img src="assets/img/shop/lapis.webp" width="1000" height="1000" alt="ラピスラズリのブレスレットと原石のイメージ" loading="lazy" decoding="async"></div>
   <div class="note fade">
    <svg class="waves" viewBox="0 0 110 40" fill="none" stroke="#7f7868" stroke-width="1" aria-hidden="true"><path d="M0 8q7-6 14 0t14 0 14 0 14 0 14 0 14 0 14 0 12 0"/><path d="M0 20q7-6 14 0t14 0 14 0 14 0 14 0 14 0 14 0 12 0"/><path d="M0 32q7-6 14 0t14 0 14 0 14 0 14 0 14 0 14 0 12 0"/></svg>
    <p class="cap">Message</p>
@@ -304,7 +305,9 @@ footer .fl{display:flex;justify-content:center;gap:20px;flex-wrap:wrap}footer .f
  <div class="pieces fade" id="pieces">
   <p class="cap">Pieces</p>
   <h2 style="font-size:clamp(1.4rem,2.6vw,1.9rem);margin:.2em 0">石を、身につける。</h2>
-  <p style="font-size:.86rem;color:#5d5648;margin:0">読みといた石を、かたちにする場所です。写真のような絵は完成のイメージで、実物とはちがいます。</p>
+  <p style="font-size:.86rem;color:#5d5648;margin:0">生まれた日の石を、一本のブレスレットに。恋愛・仕事・守りなど、願いから選べる石もそろえました。写真のような絵は完成のイメージで、実物とはちがいます。</p>
+  <div class="srow" id="shopRow"></div>
+  <p style="margin:26px 0 0"><a class="btn" href="/shop">50種の石を見る</a></p>
   <div class="pc-grid" id="pcGrid"></div>
  </div>
 
@@ -347,7 +350,7 @@ footer .fl{display:flex;justify-content:center;gap:20px;flex-wrap:wrap}footer .f
 <footer>
  <a class="mono" href="#top" aria-label="瓊兆 KEICHO トップへ"><span class="k">K</span><small>KEICHO</small></a>
  <p>石の意味は言い伝えや考え方のひとつで、効果を保証するものではありません。<br>体や心の不調は、医療機関にご相談ください。</p>
- <p class="fl"><a href="/articles">石の手帖</a><a href="/articles/powerstone-meaning-list">パワーストーンの意味一覧</a><a href="/articles/shichusuimei-stones">四柱推命と守護石</a><a href="/privacy">プライバシーポリシー</a></p>
+ <p class="fl"><a href="/shop">石のお店</a><a href="/articles">石の手帖</a><a href="/articles/powerstone-meaning-list">パワーストーンの意味一覧</a><a href="/articles/shichusuimei-stones">四柱推命と守護石</a><a href="/privacy">プライバシーポリシー</a></p>
  <p style="font-family:Montserrat,sans-serif">© KEICHO</p>
 </footer>
 
