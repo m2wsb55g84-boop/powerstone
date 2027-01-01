@@ -4,8 +4,8 @@
  const item=d&&{item_id:d.dataset.item,item_name:d.dataset.name,price,quantity:1};
  if(location.pathname==="/shop")kTrack("view_item_list",{item_list_id:"shop"});
  if(item){kTrack("view_item",{currency:"JPY",value:price,items:[item]});
-  q("a#buy")?.addEventListener("click",()=>{try{sessionStorage.setItem("kItem",JSON.stringify(item))}catch(_){}
-   kTrack("begin_checkout",{currency:"JPY",value:price,items:[item]})})}
+  window.kBuy=()=>{try{sessionStorage.setItem("kItem",JSON.stringify(item))}catch(_){}
+   kTrack("begin_checkout",{currency:"JPY",value:price,items:[item]})}}
  /* 決済後の戻り先は /thanks?sid={CHECKOUT_SESSION_ID} にする。同じ注文は1回だけ数える */
  if(location.pathname==="/thanks"){const sid=new URLSearchParams(location.search).get("sid");
   if(/^cs_[A-Za-z0-9_]+$/.test(sid||"")){try{if(!localStorage.getItem("k_"+sid)){localStorage.setItem("k_"+sid,"1");

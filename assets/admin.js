@@ -52,7 +52,7 @@ const hash=async s=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new 
 async function load(h){$("msg").textContent="読みこみ中です。";let r,j;try{r=await fetch("/api/k",{headers:{Authorization:"Bearer "+h}});j=await r.json()}catch(_){$("msg").textContent="つながりませんでした。通信を確かめて、もう一度お試しください。";return}
  if(!r.ok){sessionStorage.removeItem("k_adm");$("msg").textContent=j.need==="key"?"管理ページの準備がまだです。\nVercelの環境変数 ADMIN_KEY に、12文字以上の合言葉を登録してください。":j.need==="store"?"数字の保存場所がまだありません。\nVercelの Storage から Upstash Redis をつないでください。":j.error||"開けませんでした。";return}
  D=j;P=await(await fetch("/assets/pages.json")).json();sessionStorage.setItem("k_adm",h);localStorage.setItem("k_me","1");$("msg").textContent="";$("key").value="";
- $("login").hidden=true;$("app").hidden=$("out").hidden=false;$("demo").hidden=!j.demo;$("upd").textContent=j.now+" 時点";at=D.buckets[unit].length-1;draw()}
+ $("login").hidden=true;$("app").hidden=$("out").hidden=false;$("demo").hidden=!j.demo;$("upd").textContent=j.now+" 時点";at=D.buckets[unit].length-1;draw();dispatchEvent(new CustomEvent("k_in",{detail:h}))}
 $("login").onsubmit=async e=>{e.preventDefault();load(await hash($("key").value))};
 $("out").onclick=()=>{sessionStorage.removeItem("k_adm");location.reload()};
 $("unit").onclick=e=>{const b=e.target.closest("button");if(b){unit=b.dataset.u;at=D.buckets[unit].length-1;draw()}};
